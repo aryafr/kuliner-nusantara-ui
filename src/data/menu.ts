@@ -38,6 +38,12 @@ export const DRINK_ADDONS: AddonItem[] = [
   { id: 'biji-selasih', name: 'Cincau & Selasih', price: 4000, kind: 'topping' },
 ];
 
+export const ALL_ADDONS: AddonItem[] = [
+  ...ADDONS,
+  ...SNACK_ADDONS,
+  ...DRINK_ADDONS,
+].filter((item, idx, arr) => arr.findIndex((x) => x.id === item.id) === idx);
+
 export const REGION_MISSIONS: { key: RegionStampKey; label: string; city: string }[] = [
   { key: 'jawa', label: 'Jawa', city: 'Jogja / Madura / Solo' },
   { key: 'lombok', label: 'Lombok', city: 'NTB' },
@@ -784,7 +790,7 @@ export const INITIAL_CHAT_MESSAGES: ChatMessage[] = [
   {
     id: 'welcome-1',
     sender: 'chef',
-    text: 'Halo! Saya AI Chef Dapur Nusantara. Kini tersedia 34 menu autentik Indonesia! Coba tulis "rendang atau soto", "jajanan manis klepon", atau "minuman hangat wedang uwuh" untuk rekomendasi langsung ke keranjang.',
+    text: 'Halo! Saya AI Chef LokaRasa. Ada 34 menu autentik Nusantara siap direkomendasikan! Coba tanya misal "jajanan sulawesi", "makan berkuah tidak pedas", "minuman hangat saat hujan", "menu diet < 300 kkal", atau "promo & cara pesan".',
     time: 'Baru saja',
   },
 ];

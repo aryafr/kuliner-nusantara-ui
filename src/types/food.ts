@@ -107,6 +107,7 @@ export interface ChatMessage {
   text: string;
   time: string;
   recommendation?: ChatRecommendation | null;
+  recommendations?: ChatRecommendation[];
 }
 
 export interface UserProfile {

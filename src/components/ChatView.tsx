@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ChefHat, Plus, Send, Sparkles } from 'lucide-react';
-import { ADDONS, DISHES, formatRupiah } from '../data/menu';
+import { DISHES, formatRupiah } from '../data/menu';
+import { resolveRecommendedAddons } from '../lib/aiChefEngine';
 import type { AddonItem, ChatMessage, DishItem, SpiceLevel } from '../types/food';
 
 export interface ChatViewProps {
@@ -88,12 +89,23 @@ export function ChatView({
         className="no-scrollbar my-3 flex-1 space-y-2.5 overflow-y-auto"
       >
         {messages.map((msg) => {
-          const recDish = msg.recommendation
-            ? DISHES.find((d) => d.id === msg.recommendation?.dishId)
-            : null;
-          const recAddons = msg.recommendation
-            ? ADDONS.filter((a) => msg.recommendation?.addonIds.includes(a.id))
-            : [];
+          const recList =
+            msg.recommendations && msg.recommendations.length > 0
+              ? msg.recommendations
+              : msg.recommendation
+                ? [msg.recommendation]
+                : [];
+
+          const resolvedRecs = recList
+            .map((rec) => {
+              const dish = DISHES.find((d) => d.id === rec.dishId);
+              if (!dish) return null;
+              const addons = resolveRecommendedAddons(rec.addonIds);
+              const totalPrice =
+                dish.price + addons.reduce((s, a) => s + a.price, 0);
+              return { rec, dish, addons, totalPrice };
+            })
+            .filter((item): item is NonNullable<typeof item> => Boolean(item));
 
           return (
             <div
@@ -103,7 +115,7 @@ export function ChatView({
               }`}
             >
               <div
-                className={`max-w-[88%] rounded-[18px] px-3.5 py-2.5 text-[11.5px] leading-relaxed ${
+                className={`max-w-[90%] whitespace-pre-line rounded-[18px] px-3.5 py-2.5 text-[11.5px] leading-relaxed ${
                   msg.sender === 'user'
                     ? 'rounded-br-[4px] bg-[#182820] text-white'
                     : 'rounded-bl-[4px] border border-white/70 bg-white/72 text-[#1A221D]'
@@ -111,47 +123,78 @@ export function ChatView({
               >
                 {msg.text}
 
-                {/* Interactive One-Click Cart Recommendation Card */}
-                {recDish && msg.recommendation && (
-                  <div className="mt-2.5 rounded-[14px] border border-black/8 bg-white/90 p-2.5 shadow-xs">
-                    <div className="flex items-center gap-2.5">
-                      <img
-                        src={recDish.image}
-                        alt={recDish.name}
-                        className="h-11 w-11 object-contain drop-shadow-sm"
-                      />
-                      <div className="min-w-0 flex-1">
-                        <p className="font-editorial truncate text-[12.5px] font-bold text-[#182820]">
-                          {recDish.name}
-                        </p>
-                        <p className="truncate text-[9.5px] font-medium text-[#6C6760]">
-                          {msg.recommendation.reason}
-                        </p>
-                        <p className="text-[11px] font-extrabold text-[#182820]">
-                          {formatRupiah(
-                            recDish.price +
-                              recAddons.reduce((s, a) => s + a.price, 0)
-                          )}
-                        </p>
-                      </div>
-                    </div>
+                {/* Interactive Multi-Menu One-Click Cart Recommendation Cards (1–3 menus) */}
+                {resolvedRecs.length > 0 && (
+                  <div className="mt-2.5 space-y-2">
+                    {resolvedRecs.map(({ rec, dish, addons, totalPrice }) => (
+                      <div
+                        key={`${msg.id}-${dish.id}`}
+                        className="rounded-[14px] border border-black/8 bg-white/92 p-2.5 shadow-xs"
+                      >
+                        <div className="flex items-center gap-2.5">
+                          <img
+                            src={dish.image}
+                            alt={dish.name}
+                            className="h-10 w-10 shrink-0 object-contain drop-shadow-sm"
+                          />
+                          <div className="min-w-0 flex-1">
+                            <p className="font-editorial truncate text-[12.5px] font-bold text-[#182820]">
+                              {dish.name}
+                            </p>
+                            <p className="truncate text-[9.5px] font-medium text-[#6C6760]">
+                              {rec.reason}
+                            </p>
+                            <div className="flex items-center gap-1.5">
+                              <p className="text-[11px] font-extrabold text-[#182820]">
+                                {formatRupiah(totalPrice)}
+                              </p>
+                              {addons.length > 0 && (
+                                <span className="truncate rounded-full bg-[#C86D3B]/10 px-1.5 py-0.5 text-[8.5px] font-semibold text-[#A55227]">
+                                  +{addons[0].name}
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                        </div>
 
-                    <motion.button
-                      type="button"
-                      whileTap={{ scale: 0.96 }}
-                      onClick={() =>
-                        onAddRecommendedToCart(
-                          recDish,
-                          msg.recommendation!.spiceLevel,
-                          recAddons
+                        <motion.button
+                          type="button"
+                          whileTap={{ scale: 0.96 }}
+                          onClick={() =>
+                            onAddRecommendedToCart(
+                              dish,
+                              rec.spiceLevel,
+                              addons
+                            )
+                          }
+                          className="mt-2 flex w-full cursor-pointer items-center justify-center gap-1 rounded-full bg-[#C86D3B] py-1.5 text-[10.5px] font-bold text-white shadow-xs transition-opacity hover:opacity-92"
+                        >
+                          <Plus className="h-3 w-3" />
+                          Tambah ke Keranjang
+                          {addons.length > 0 ? ` (+${addons[0].name})` : ''}
+                        </motion.button>
+                      </div>
+                    ))}
+
+                    {resolvedRecs.length > 1 && (
+                      <motion.button
+                        type="button"
+                        whileTap={{ scale: 0.97 }}
+                        onClick={() => {
+                          resolvedRecs.forEach(({ dish, rec, addons }) => {
+                            onAddRecommendedToCart(dish, rec.spiceLevel, addons);
+                          });
+                        }}
+                        className="flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[#182820] py-1.5 text-[10.5px] font-bold text-[#F4EFE7] shadow-xs transition-opacity hover:opacity-92"
+                      >
+                        <Plus className="h-3 w-3 text-[#D99B52]" />
+                        Tambah Semua ({resolvedRecs.length} Menu •{' '}
+                        {formatRupiah(
+                          resolvedRecs.reduce((s, r) => s + r.totalPrice, 0)
+                        )}
                         )
-                      }
-                      className="mt-2 flex w-full cursor-pointer items-center justify-center gap-1 rounded-full bg-[#C86D3B] py-1.5 text-[10.5px] font-bold text-white shadow-xs transition-opacity hover:opacity-92"
-                    >
-                      <Plus className="h-3 w-3" />
-                      Tambah ke Keranjang
-                      {recAddons.length > 0 ? ` (+${recAddons[0].name})` : ''}
-                    </motion.button>
+                      </motion.button>
+                    )}
                   </div>
                 )}
               </div>

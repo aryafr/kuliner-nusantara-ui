@@ -1,9 +1,9 @@
-import { ADDONS, DEFAULT_ADDRESSES, DISHES, INITIAL_CHAT_MESSAGES, REGION_MISSIONS, formatRupiah } from '../data/menu';
+import { DEFAULT_ADDRESSES, DISHES, INITIAL_CHAT_MESSAGES, REGION_MISSIONS } from '../data/menu';
+import { buildAiChefReply } from './aiChefEngine';
 import type {
   BootstrapPayload,
   CartItem,
   ChatMessage,
-  ChatRecommendation,
   DeliveryAddress,
   LoyaltyStamp,
   OrderRecord,
@@ -168,128 +168,6 @@ function toBootstrap(user: StoredUser, isAuthenticated: boolean): BootstrapPaylo
     orders: user.orders.map((o) => ({ ...o })),
     loyaltyStamps: user.loyaltyStamps.map((s) => ({ ...s })),
     chatMessages: user.chatMessages.map((m) => ({ ...m })),
-  };
-}
-
-function buildAiChefReply(userText: string): {
-  text: string;
-  recommendation: ChatRecommendation | null;
-} {
-  const lower = userText.toLowerCase();
-
-  let maxBudget: number | null = null;
-  const budgetMatch = lower.match(/(\d+(?:[.,]\d+)?)\s*(rb|ribu|k)?/);
-  if (
-    budgetMatch &&
-    (lower.includes('bawah') ||
-      lower.includes('maks') ||
-      lower.includes('budget') ||
-      lower.includes('hemat') ||
-      budgetMatch[2])
-  ) {
-    const rawNum = Number(budgetMatch[1].replace('.', '').replace(',', '.'));
-    maxBudget = rawNum < 1000 ? rawNum * 1000 : rawNum;
-  }
-
-  const wantsSpicy =
-    lower.includes('pedas') || lower.includes('sambal') || lower.includes('nampol');
-  const noPeanut = lower.includes('kacang') || lower.includes('alergi');
-  const wantsLowCal =
-    lower.includes('diet') ||
-    lower.includes('kalori') ||
-    lower.includes('sehat') ||
-    lower.includes('ringan');
-  const wantsBali = lower.includes('bali') || lower.includes('ubud');
-  const wantsLombok = lower.includes('lombok') || lower.includes('taliwang');
-  const wantsPadang =
-    lower.includes('padang') || lower.includes('balado') || lower.includes('minang');
-  const wantsManado =
-    lower.includes('manado') || lower.includes('sulawesi') || lower.includes('rica');
-
-  const wantsDrink =
-    lower.includes('minum') ||
-    lower.includes('kopi') ||
-    lower.includes('wedang') ||
-    lower.includes('jahe') ||
-    lower.includes('hangat') ||
-    lower.includes('cendol') ||
-    lower.includes('dawet') ||
-    lower.includes('campur') ||
-    lower.includes('es ');
-  const wantsDessert =
-    lower.includes('jajan') ||
-    lower.includes('kue') ||
-    lower.includes('manis') ||
-    lower.includes('klepon') ||
-    lower.includes('martabak') ||
-    lower.includes('pisang') ||
-    lower.includes('serabi') ||
-    lower.includes('lupis') ||
-    lower.includes('bika');
-
-  let candidates = [...DISHES];
-  if (noPeanut) candidates = candidates.filter((d) => !d.hasPeanut);
-  if (maxBudget !== null) {
-    const within = candidates.filter((d) => d.price <= maxBudget!);
-    if (within.length > 0) candidates = within;
-  }
-  if (wantsDrink) candidates = candidates.filter((d) => d.category === 'minuman');
-  else if (wantsDessert) candidates = candidates.filter((d) => d.category === 'jajanan');
-  else if (wantsBali) candidates = candidates.filter((d) => d.regionKey === 'bali');
-  else if (wantsLombok) candidates = candidates.filter((d) => d.regionKey === 'lombok');
-  else if (wantsPadang) candidates = candidates.filter((d) => d.regionKey === 'padang');
-  else if (wantsManado) candidates = candidates.filter((d) => d.regionKey === 'sulawesi');
-  else if (wantsLowCal)
-    candidates = [...candidates].sort((a, b) => a.caloriesNum - b.caloriesNum);
-  else if (wantsSpicy) candidates = candidates.filter((d) => d.isSpicy);
-
-  const picked = candidates[0] ?? DISHES[2];
-  const recommendedSpice: SpiceLevel = wantsSpicy
-    ? 'pedas'
-    : wantsLowCal
-      ? 'original'
-      : 'sedang';
-  const recommendedAddonIds = wantsSpicy
-    ? ['sambal-matah']
-    : wantsLowCal
-      ? []
-      : ['kerupuk-udang'];
-
-  const addonNames = recommendedAddonIds
-    .map((id) => ADDONS.find((a) => a.id === id)?.name)
-    .filter(Boolean)
-    .join(' + ');
-
-  if (lower.includes('promo') || lower.includes('voucher') || lower.includes('diskon')) {
-    return {
-      text: `Gunakan kode NUSANTARA20 (diskon 20%) di tab Dompet Rasa, atau kumpulkan 2 stempel daerah untuk membuka RAJANUSANTARA30 (diskon 30% + gratis ongkir)! Coba mulai dengan ${picked.name} di bawah ini.`,
-      recommendation: {
-        dishId: picked.id,
-        spiceLevel: recommendedSpice,
-        addonIds: recommendedAddonIds,
-        reason: `Cocok untuk buka stempel ${picked.region}`,
-      },
-    };
-  }
-
-  const parts: string[] = [];
-  if (noPeanut) parts.push('bebas kacang');
-  if (wantsLowCal) parts.push(`rendah kalori (${picked.calories})`);
-  if (wantsSpicy) parts.push('berbumbu pedas mantap');
-  if (maxBudget) parts.push(`sesuai budget di bawah ${formatRupiah(maxBudget)}`);
-
-  const qualifier =
-    parts.length > 0 ? `yang ${parts.join(', ')}` : `spesial khas ${picked.region}`;
-  const text = `Saya rekomendasikan ${picked.name} (${formatRupiah(picked.price)}) ${qualifier}${addonNames ? `, makin nikmat dipadu ${addonNames}` : ''}. Klik tombol di bawah untuk langsung masuk keranjang!`;
-
-  return {
-    text,
-    recommendation: {
-      dishId: picked.id,
-      spiceLevel: recommendedSpice,
-      addonIds: recommendedAddonIds,
-      reason: `${picked.region} • ${picked.calories}`,
-    },
   };
 }
 
@@ -579,13 +457,14 @@ export const api = {
       text,
       time: nowTime,
     };
-    const ai = buildAiChefReply(text);
+    const ai = buildAiChefReply(text, user.chatMessages);
     const chefMsg: ChatMessage = {
       id: `c-${Date.now() + 1}`,
       sender: 'chef',
       text: ai.text,
       time: nowTime,
       recommendation: ai.recommendation,
+      recommendations: ai.recommendations,
     };
 
     user.chatMessages.push(userMsg, chefMsg);
