@@ -21,3 +21,11 @@ npm install
 npm run dev
 ```
 Buka `http://localhost:5173/` di browser.
+
+> *Catatan Arsitektur:* Demo *live* berjalan 100% *client-side* (`localStorage`) agar ringan dan instan di GitHub Pages. Folder `server/` (Hono API + SSE) dan `db/` (skema Neon Lakebase Postgres) disertakan sebagai *blueprint full-stack ready*.
+
+## Kontak — Arya Fathul Ramadhan
+- **LinkedIn:** https://www.linkedin.com/in/aryafathulramadhan/
+- **Email:** aryafr4@gmail.com
+- **WhatsApp:** https://wa.me/6282220788248
+

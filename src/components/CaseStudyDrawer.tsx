@@ -3,10 +3,12 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
   Check,
   Code2,
+  Compass,
   Copy,
   ExternalLink,
-  Globe,
   Layers,
+  Mail,
+  MessageCircle,
   Palette,
   Sparkles,
   Type,
@@ -24,6 +26,29 @@ const PALETTE = [
   { name: 'Gula Aren Gold', hex: '#D99B52', role: 'Rempah Bar & Badge' },
   { name: 'Soft Cream', hex: '#F4EFE7', role: 'Frosted Glass Surface' },
   { name: 'Malam Pandan', hex: '#111915', role: 'Dark Ambient Backdrop' },
+];
+
+const DEMO_HIGHLIGHTS = [
+  {
+    step: '01',
+    title: 'Warm Rempah ↔ Malam Pandan',
+    desc: 'Ubah suasana latar siang/malam di bar atas.',
+  },
+  {
+    step: '02',
+    title: 'Mode Interaktif & Hero Morph',
+    desc: 'Klik menu untuk transisi piring mulus + parallax 2.5D.',
+  },
+  {
+    step: '03',
+    title: 'AI Chef → Keranjang Instan',
+    desc: 'Buka tab Chat & minta saran budget/pedas/diet.',
+  },
+  {
+    step: '04',
+    title: 'QRIS Checkout → Lacak Kurir Live',
+    desc: 'Coba pembayaran QRIS & simulasi peta pengantaran.',
+  },
 ];
 
 const TECH_STACK = [
@@ -65,7 +90,7 @@ export function CaseStudyDrawer({ open, onClose }: CaseStudyDrawerProps) {
             exit={{ opacity: 0, x: 40, scale: 0.97 }}
             transition={{ type: 'spring', stiffness: 280, damping: 24 }}
             aria-label="Design System dan Case Study"
-            className="fixed top-4 right-4 bottom-4 z-50 flex w-[calc(100vw-2rem)] max-w-[396px] flex-col justify-between rounded-[32px] border border-white/65 bg-[#FAF6F1]/95 p-6 shadow-2xl backdrop-blur-2xl"
+            className="fixed top-4 right-4 bottom-4 z-50 flex w-[calc(100vw-2rem)] max-w-[404px] flex-col justify-between rounded-[32px] border border-white/65 bg-[#FAF6F1]/95 p-5.5 shadow-2xl backdrop-blur-2xl"
           >
             {/* Header */}
             <div className="flex items-start justify-between gap-3">
@@ -74,10 +99,10 @@ export function CaseStudyDrawer({ open, onClose }: CaseStudyDrawerProps) {
                   <Sparkles className="h-2.5 w-2.5 text-[#D99B52]" />
                   UI/UX Case Study
                 </span>
-                <h2 className="font-editorial mt-2 text-[22px] font-bold tracking-[-0.02em] text-[#182820]">
+                <h2 className="font-editorial mt-1.5 text-[22px] font-bold tracking-[-0.02em] text-[#182820]">
                   LokaRasa<span className="text-[#C86D3B]">.</span>
                 </h2>
-                <p className="text-[11.5px] font-medium text-[#6C6760]">
+                <p className="text-[11px] font-medium text-[#6C6760]">
                   Modern Heritage Glassmorphism &amp; 2.5D Motion
                 </p>
               </div>
@@ -93,17 +118,35 @@ export function CaseStudyDrawer({ open, onClose }: CaseStudyDrawerProps) {
             </div>
 
             {/* Scrollable Body */}
-            <div className="my-4 flex-1 space-y-4 overflow-y-auto pr-1">
-              <p className="rounded-[20px] border border-white/75 bg-white/65 p-3.5 text-[11.5px] leading-relaxed text-[#4A4643]">
-                Konsep aplikasi kuliner Indonesia bergaya <strong>Modern Heritage</strong>:
-                memadukan tipografi editorial <em>Fraunces</em>, motif Batik Kawung halus,
-                <strong> Peta Pulau Asal Nusantara</strong>, <strong>Flavor DNA</strong>,
-                serta 34 foto studio WebP transparan berkecepatan muat instan.
-              </p>
+            <div className="my-3.5 flex-1 space-y-4 overflow-y-auto pr-1">
+              {/* Interactive Demo Guide */}
+              <div className="rounded-[20px] border border-[#182820]/10 bg-[#182820]/[0.04] p-3.5">
+                <h3 className="mb-2 flex items-center gap-1.5 text-[11.5px] font-bold text-[#182820]">
+                  <Compass className="h-3.5 w-3.5 text-[#C86D3B]" />
+                  Yang Bisa Dicoba di Demo Ini
+                </h3>
+                <div className="space-y-2">
+                  {DEMO_HIGHLIGHTS.map((item) => (
+                    <div key={item.step} className="flex items-start gap-2.5">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#182820] text-[9px] font-bold text-[#D1DFCE]">
+                        {item.step}
+                      </span>
+                      <div className="min-w-0">
+                        <p className="text-[11px] font-bold text-[#182820]">
+                          {item.title}
+                        </p>
+                        <p className="text-[10px] leading-snug text-[#64605A]">
+                          {item.desc}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
 
               {/* Color Palette */}
               <div>
-                <h3 className="mb-2 flex items-center gap-1.5 text-[12px] font-bold text-[#182820]">
+                <h3 className="mb-2 flex items-center gap-1.5 text-[11.5px] font-bold text-[#182820]">
                   <Palette className="h-3.5 w-3.5 text-[#C86D3B]" />
                   Palet Warna Rempah (Klik untuk Salin)
                 </h3>
@@ -115,15 +158,15 @@ export function CaseStudyDrawer({ open, onClose }: CaseStudyDrawerProps) {
                         key={swatch.hex}
                         type="button"
                         onClick={() => handleCopyHex(swatch.hex)}
-                        className="flex cursor-pointer items-center justify-between rounded-[16px] border border-white/75 bg-white/65 px-3 py-2 text-left transition-colors hover:bg-white"
+                        className="flex cursor-pointer items-center justify-between rounded-[15px] border border-white/75 bg-white/65 px-3 py-1.5 text-left transition-colors hover:bg-white"
                       >
                         <div className="flex items-center gap-2.5">
                           <span
-                            className="h-7 w-7 rounded-xl border border-black/10 shadow-xs"
+                            className="h-6 w-6 rounded-lg border border-black/10 shadow-xs"
                             style={{ backgroundColor: swatch.hex }}
                           />
                           <div>
-                            <p className="text-[11.5px] font-bold text-[#182820]">
+                            <p className="text-[11px] font-bold text-[#182820]">
                               {swatch.name}
                             </p>
                             <p className="text-[9.5px] text-[#7A7571]">
@@ -154,27 +197,27 @@ export function CaseStudyDrawer({ open, onClose }: CaseStudyDrawerProps) {
               {/* Typography & Motion Spec */}
               <div className="grid grid-cols-2 gap-2.5">
                 <div className="rounded-[18px] border border-white/75 bg-white/65 p-3">
-                  <span className="flex items-center gap-1 text-[11px] font-bold text-[#182820]">
+                  <span className="flex items-center gap-1 text-[10.5px] font-bold text-[#182820]">
                     <Type className="h-3.5 w-3.5 text-[#C86D3B]" />
                     Tipografi
                   </span>
-                  <p className="font-editorial mt-1.5 text-[16px] font-bold tracking-tight text-[#182820]">
+                  <p className="font-editorial mt-1 text-[15.5px] font-bold tracking-tight text-[#182820]">
                     Fraunces
                   </p>
-                  <p className="text-[10px] text-[#6B6B6B]">
+                  <p className="text-[9.5px] text-[#6B6B6B]">
                     + Plus Jakarta Sans UI
                   </p>
                 </div>
 
                 <div className="rounded-[18px] border border-white/75 bg-white/65 p-3">
-                  <span className="flex items-center gap-1 text-[11px] font-bold text-[#182820]">
+                  <span className="flex items-center gap-1 text-[10.5px] font-bold text-[#182820]">
                     <Layers className="h-3.5 w-3.5 text-[#C86D3B]" />
                     Fisika Gerak
                   </span>
-                  <p className="mt-1.5 text-[13px] font-bold text-[#182820]">
+                  <p className="mt-1 text-[13px] font-bold text-[#182820]">
                     Spring 260/22
                   </p>
-                  <p className="text-[10px] text-[#6B6B6B]">
+                  <p className="text-[9.5px] text-[#6B6B6B]">
                     layoutId &amp; 2.5D Parallax
                   </p>
                 </div>
@@ -182,7 +225,7 @@ export function CaseStudyDrawer({ open, onClose }: CaseStudyDrawerProps) {
 
               {/* Tech Stack */}
               <div>
-                <h3 className="mb-2 flex items-center gap-1.5 text-[12px] font-bold text-[#182820]">
+                <h3 className="mb-1.5 flex items-center gap-1.5 text-[11.5px] font-bold text-[#182820]">
                   <Code2 className="h-3.5 w-3.5 text-[#C86D3B]" />
                   Tech Stack
                 </h3>
@@ -190,7 +233,7 @@ export function CaseStudyDrawer({ open, onClose }: CaseStudyDrawerProps) {
                   {TECH_STACK.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-full border border-white/75 bg-white/70 px-2.5 py-1 text-[10.5px] font-semibold text-[#182820]"
+                      className="rounded-full border border-white/75 bg-white/70 px-2.5 py-1 text-[10px] font-semibold text-[#182820]"
                     >
                       {tech}
                     </span>
@@ -199,36 +242,54 @@ export function CaseStudyDrawer({ open, onClose }: CaseStudyDrawerProps) {
               </div>
             </div>
 
-            {/* Footer Author & Links */}
-            <div className="space-y-2 border-t border-black/8 pt-3.5">
+            {/* Footer Author & Direct Contact Links */}
+            <div className="space-y-2.5 border-t border-black/8 pt-3.5">
               <div>
                 <p className="text-[12.5px] font-bold text-[#182820]">
-                  Dirancang &amp; Dibangun oleh Arya
+                  Arya Fathul Ramadhan
                 </p>
-                <p className="text-[10px] text-[#7A7571]">
-                  UI/UX Engineer &amp; Creative Frontend
+                <p className="text-[10px] font-medium text-[#7A7571]">
+                  UI/UX Engineer &amp; Creative Frontend • Open for Projects
                 </p>
               </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <a
+                  href="https://www.linkedin.com/in/aryafathulramadhan/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center justify-center gap-1.5 rounded-full bg-[#182820] py-2 text-[11px] font-semibold text-white transition-opacity hover:opacity-90"
+                >
+                  <span>LinkedIn</span>
+                  <ExternalLink className="h-3 w-3 opacity-80" />
+                </a>
+
+                <a
+                  href="https://wa.me/6282220788248?text=Halo%20Arya%2C%20saya%20tertarik%20setelah%20melihat%20demo%20portofolio%20LokaRasa!"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center justify-center gap-1.5 rounded-full bg-[#C86D3B] py-2 text-[11px] font-semibold text-white transition-opacity hover:opacity-90"
+                >
+                  <MessageCircle className="h-3.5 w-3.5" />
+                  <span>WhatsApp</span>
+                </a>
+
+                <a
+                  href="mailto:aryafr4@gmail.com"
+                  className="flex items-center justify-center gap-1.5 rounded-full border border-black/12 bg-white/80 py-1.5 text-[11px] font-semibold text-[#182820] transition-colors hover:bg-white"
+                >
+                  <Mail className="h-3.5 w-3.5 text-[#C86D3B]" />
+                  <span>Email</span>
+                </a>
+
+                <a
                   href="https://github.com/aryafr/kuliner-nusantara-ui"
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center justify-center gap-1.5 rounded-full bg-[#182820] py-2 text-[11.5px] font-semibold text-white transition-opacity hover:opacity-90"
+                  className="flex items-center justify-center gap-1.5 rounded-full border border-black/12 bg-white/80 py-1.5 text-[11px] font-semibold text-[#182820] transition-colors hover:bg-white"
                 >
-                  <Code2 className="h-3.5 w-3.5" />
-                  Source Code
-                </a>
-                <a
-                  href="https://github.com/aryafr"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center justify-center gap-1.5 rounded-full border border-black/12 bg-white/80 py-2 text-[11.5px] font-semibold text-[#182820] transition-colors hover:bg-white"
-                >
-                  <Globe className="h-3.5 w-3.5" />
-                  Profil GitHub
-                  <ExternalLink className="h-3 w-3 opacity-60" />
+                  <Code2 className="h-3.5 w-3.5 text-[#182820]" />
+                  <span>Source Code</span>
                 </a>
               </div>
             </div>
