@@ -10,7 +10,7 @@ Konsep aplikasi pemesanan kuliner Indonesia bergaya **frosted glassmorphism**, a
 - **2 Mode Tampilan**: *Dual Showcase* (layar Home & Product Detail berdampingan) dan *Mode Interaktif* dengan *Shared Element Hero Morph* (`layoutId`).
 - **2.5D Antigravity Parallax**: Daun kemangi, bayam, sage, dan timi melayang sinusoidal mengikuti gerak kursor dengan bayangan arah realistis.
 - **Alur Interaktif Lengkap (100% Static Client-Side)**:
-  - Katalog 16 hidangan Nusantara sesuai jenisnya dalam 4 kategori (*Bakaran, Jajanan, Minuman, Nusantara*) + Pencarian & filter *Khusus Pedas*.
+  - Katalog **34 hidangan autentik Nusantara** (masing-masing dengan foto studio *top-down* unik) dalam 4 kategori (*Bakaran, Jajanan, Minuman, Nusantara*) dilengkapi **paging halus**, pencarian, & filter *Khusus Pedas*.
   - Pemilih *Level Pedas*, *Quantity Stepper*, serta *Add-On Sambal & Topping Ekstra*.
   - *Multi-Alamat & Cabang Dapur Terdekat* dengan kalkulasi ongkir otomatis.
   - *Dompet Rasa* (Top Up instan + Voucher `NUSANTARA20`, `SEHAT10`, `RAJANUSANTARA30`).

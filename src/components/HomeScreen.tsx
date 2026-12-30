@@ -1,5 +1,6 @@
+import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Bike, ChevronDown, MapPin } from 'lucide-react';
+import { Bike, ChevronDown, ChevronLeft, ChevronRight, MapPin } from 'lucide-react';
 import { CATEGORIES, DISHES } from '../data/menu';
 import type {
   AddonItem,
@@ -61,6 +62,8 @@ export interface HomeScreenProps {
   layoutNamespace?: string;
 }
 
+const ITEMS_PER_PAGE = 3;
+
 export function HomeScreen({
   user,
   storageMode,
@@ -94,13 +97,40 @@ export function HomeScreen({
   enableLayoutMorph = true,
   layoutNamespace = 'main',
 }: HomeScreenProps) {
+  const [pageIndex, setPageIndex] = useState(0);
+  const [pageDirection, setPageDirection] = useState<1 | -1>(1);
+
+  // Reset to Page 1 whenever category changes
+  useEffect(() => {
+    setPageIndex(0);
+    setPageDirection(1);
+  }, [activeCategory]);
+
   const categoryDishes = DISHES.filter((d) => d.category === activeCategory);
+  const totalPages = Math.max(1, Math.ceil(categoryDishes.length / ITEMS_PER_PAGE));
+  const safePage = Math.min(pageIndex, totalPages - 1);
+
+  const pageSlice = categoryDishes.slice(
+    safePage * ITEMS_PER_PAGE,
+    safePage * ITEMS_PER_PAGE + ITEMS_PER_PAGE
+  );
+
+  // Keep the iconic 2 vertical + 1 featured horizontal layout on full 3-item pages;
+  // gracefully render 2 vertical cards or 1 horizontal featured card on shorter final pages
+  const gridDishes = pageSlice.length >= 2 ? pageSlice.slice(0, 2) : [];
   const featuredDish =
-    categoryDishes.find((d) => d.featured) ??
-    categoryDishes[categoryDishes.length - 1];
-  const gridDishes = categoryDishes
-    .filter((d) => d.id !== featuredDish?.id)
-    .slice(0, 2);
+    pageSlice.length === 3
+      ? pageSlice[2]
+      : pageSlice.length === 1
+        ? pageSlice[0]
+        : null;
+
+  function goToPage(next: number) {
+    const clamped = Math.max(0, Math.min(totalPages - 1, next));
+    if (clamped === safePage) return;
+    setPageDirection(clamped > safePage ? 1 : -1);
+    setPageIndex(clamped);
+  }
 
   const liveOrder = orders.find((o) => o.status !== 'Tiba') ?? null;
 
@@ -196,31 +226,33 @@ export function HomeScreen({
                 ))}
               </section>
 
-              {/* 2-Column Product Grid + Featured Horizontal Card */}
-              <AnimatePresence mode="wait">
+              {/* Paginated 2-Column Product Grid + Featured Horizontal Card */}
+              <AnimatePresence mode="wait" custom={pageDirection}>
                 <motion.div
-                  key={activeCategory}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ type: 'spring', stiffness: 280, damping: 24 }}
-                  className="mt-5 space-y-5 overflow-visible"
+                  key={`${activeCategory}-page-${safePage}`}
+                  initial={{ opacity: 0, x: pageDirection * 24 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: pageDirection * -24 }}
+                  transition={{ type: 'spring', stiffness: 260, damping: 24 }}
+                  className="mt-4 min-h-[346px] space-y-5 overflow-visible"
                 >
-                  <div className="grid grid-cols-2 gap-4 overflow-visible">
-                    {gridDishes.map((dish) => (
-                      <FoodCardVertical
-                        key={dish.id}
-                        dish={dish}
-                        isFavorite={Boolean(favorites[dish.id])}
-                        onToggleFavorite={onToggleFavorite}
-                        onSelect={onSelectDish}
-                        enableLayoutMorph={enableLayoutMorph}
-                      />
-                    ))}
-                  </div>
+                  {gridDishes.length > 0 && (
+                    <div className="grid grid-cols-2 gap-4 overflow-visible">
+                      {gridDishes.map((dish) => (
+                        <FoodCardVertical
+                          key={dish.id}
+                          dish={dish}
+                          isFavorite={Boolean(favorites[dish.id])}
+                          onToggleFavorite={onToggleFavorite}
+                          onSelect={onSelectDish}
+                          enableLayoutMorph={enableLayoutMorph}
+                        />
+                      ))}
+                    </div>
+                  )}
 
                   {featuredDish && (
-                    <div className="pt-1 overflow-visible">
+                    <div className={`${gridDishes.length === 0 ? 'pt-6' : 'pt-1'} overflow-visible`}>
                       <FoodCardHorizontal
                         dish={featuredDish}
                         onSelect={onSelectDish}
@@ -230,6 +262,59 @@ export function HomeScreen({
                   )}
                 </motion.div>
               </AnimatePresence>
+
+              {/* Minimalist Frosted Pagination Controls */}
+              {totalPages > 1 && (
+                <div
+                  aria-label="Navigasi halaman menu"
+                  className="mt-3.5 flex items-center justify-between px-1"
+                >
+                  <motion.button
+                    type="button"
+                    whileTap={{ scale: 0.88 }}
+                    disabled={safePage === 0}
+                    onClick={() => goToPage(safePage - 1)}
+                    aria-label="Halaman menu sebelumnya"
+                    className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-white/65 bg-white/48 text-[#141414] backdrop-blur-md transition-all hover:bg-white/80 disabled:cursor-not-allowed disabled:opacity-35"
+                  >
+                    <ChevronLeft className="h-3.5 w-3.5" strokeWidth={2.2} />
+                  </motion.button>
+
+                  <div className="flex items-center gap-1.5">
+                    {Array.from({ length: totalPages }, (_, idx) => {
+                      const active = idx === safePage;
+                      return (
+                        <button
+                          key={idx}
+                          type="button"
+                          onClick={() => goToPage(idx)}
+                          aria-label={`Halaman ${idx + 1}`}
+                          aria-current={active ? 'page' : undefined}
+                          className={`h-1.5 cursor-pointer rounded-full transition-all duration-300 ${
+                            active
+                              ? 'w-5 bg-[#0D0D0D]'
+                              : 'w-1.5 bg-black/20 hover:bg-black/40'
+                          }`}
+                        />
+                      );
+                    })}
+                    <span className="ml-1.5 text-[10px] font-bold text-[#6B6B6B]">
+                      {safePage + 1}/{totalPages}
+                    </span>
+                  </div>
+
+                  <motion.button
+                    type="button"
+                    whileTap={{ scale: 0.88 }}
+                    disabled={safePage >= totalPages - 1}
+                    onClick={() => goToPage(safePage + 1)}
+                    aria-label="Halaman menu berikutnya"
+                    className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-white/65 bg-white/48 text-[#141414] backdrop-blur-md transition-all hover:bg-white/80 disabled:cursor-not-allowed disabled:opacity-35"
+                  >
+                    <ChevronRight className="h-3.5 w-3.5" strokeWidth={2.2} />
+                  </motion.button>
+                </div>
+              )}
             </motion.div>
           )}
 
@@ -274,7 +359,7 @@ export function HomeScreen({
       </div>
 
       {/* Floating Bottom Black Pill Dock */}
-      <div className="mt-6">
+      <div className="mt-4">
         <FloatingBottomNav
           activeTab={activeTab}
           onChange={onChangeTab}
