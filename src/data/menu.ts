@@ -1,0 +1,347 @@
+import type {
+  AddonItem,
+  CategoryId,
+  ChatMessage,
+  DeliveryAddress,
+  DishItem,
+  PromoVoucher,
+  RegionStampKey,
+} from '../types/food';
+
+export const CATEGORIES: { id: CategoryId; label: string }[] = [
+  { id: 'bakaran', label: 'Bakaran' },
+  { id: 'jajanan', label: 'Jajanan' },
+  { id: 'minuman', label: 'Segar' },
+  { id: 'nusantara', label: 'Nusantara' },
+];
+
+export const ADDONS: AddonItem[] = [
+  { id: 'sambal-matah', name: 'Sambal Matah', price: 5000, kind: 'sambal' },
+  { id: 'sambal-ijo', name: 'Sambal Ijo', price: 4000, kind: 'sambal' },
+  { id: 'sambal-terasi', name: 'Sambal Terasi', price: 4000, kind: 'sambal' },
+  { id: 'telur-dadar', name: 'Telur Dadar', price: 7000, kind: 'topping' },
+  { id: 'kerupuk-udang', name: 'Kerupuk Udang', price: 5000, kind: 'topping' },
+  { id: 'nasi-uduk', name: 'Nasi Uduk', price: 8000, kind: 'topping' },
+];
+
+export const REGION_MISSIONS: { key: RegionStampKey; label: string; city: string }[] = [
+  { key: 'jawa', label: 'Jawa', city: 'Jogja / Madura / Solo' },
+  { key: 'lombok', label: 'Lombok', city: 'NTB' },
+  { key: 'bali', label: 'Bali', city: 'Denpasar / Ubud' },
+  { key: 'padang', label: 'Padang', city: 'Sumatera Barat' },
+  { key: 'sulawesi', label: 'Sulawesi', city: 'Manado' },
+];
+
+export const PREORDER_SLOTS = [
+  { id: 'now', label: 'Antar Sekarang (~20–25 mnt)' },
+  { id: 'today-lunch', label: 'Hari Ini • 12:30 (Makan Siang)' },
+  { id: 'today-dinner', label: 'Hari Ini • 18:30 (Makan Malam)' },
+  { id: 'tomorrow-office', label: 'Besok • 12:00 (Katering Kantor)' },
+];
+
+export const DEFAULT_ADDRESSES: DeliveryAddress[] = [
+  {
+    id: 'addr-rumah',
+    label: 'Rumah',
+    recipient: 'Arya Nusantara',
+    detail: 'Jl. Kemang Raya No. 48, Jakarta Selatan',
+    branchName: 'Dapur Kemang',
+    distanceKm: 2.4,
+    deliveryFee: 9000,
+    isSelected: true,
+  },
+  {
+    id: 'addr-kantor',
+    label: 'Kantor',
+    recipient: 'Arya Nusantara',
+    detail: 'Menara SCBD Lt. 18, Sudirman, Jakarta',
+    branchName: 'Dapur Senopati',
+    distanceKm: 1.8,
+    deliveryFee: 7000,
+    isSelected: false,
+  },
+  {
+    id: 'addr-apartemen',
+    label: 'Apartemen',
+    recipient: 'Arya Nusantara',
+    detail: 'Kuningan City Residence Tower B, Jakarta',
+    branchName: 'Dapur Setiabudi',
+    distanceKm: 3.6,
+    deliveryFee: 12000,
+    isSelected: false,
+  },
+];
+
+export const DISHES: DishItem[] = [
+  // Nusantara (Default Active Category — 4th pill)
+  {
+    id: 'sate-ayam-madura',
+    name: 'Sate Madura',
+    subtitle: 'Bumbu kacang',
+    price: 38000,
+    prepTime: '20 Menit',
+    region: 'Madura, Jawa Timur',
+    regionKey: 'jawa',
+    calories: '420 kkal',
+    caloriesNum: 420,
+    description:
+      'Sate daging ayam pilihan dibakar di atas arang batok, disajikan dengan olesan bumbu kacang halus, kecap manis, bawang goreng, dan seledri segar.',
+    image: './assets/crab-ramen.png',
+    category: 'nusantara',
+    isSpicy: false,
+    hasPeanut: true,
+    cardScale: 1.04,
+    heroScale: 1.0,
+  },
+  {
+    id: 'ayam-bakar-taliwang',
+    name: 'Ayam Taliwang',
+    subtitle: 'Ayam lalapan',
+    price: 42000,
+    prepTime: '18 Menit',
+    region: 'Lombok, NTB',
+    regionKey: 'lombok',
+    calories: '390 kkal',
+    caloriesNum: 390,
+    description:
+      'Dada ayam kampung panggang berbumbu rempah khas Lombok, disajikan hangat di atas hamparan bayam muda, selada segar, dan tomat ceri pilihan.',
+    image: './assets/chicken-slice.png',
+    category: 'nusantara',
+    isSpicy: true,
+    hasPeanut: false,
+    cardScale: 1.02,
+    heroScale: 1.0,
+  },
+  {
+    id: 'kari-telur-nusantara',
+    name: 'Kari Telur',
+    subtitle: 'Telur, tempe bacem & lalapan',
+    price: 32000,
+    prepTime: '25 Menit',
+    region: 'Yogyakarta',
+    regionKey: 'jawa',
+    calories: '360 kkal',
+    caloriesNum: 360,
+    description:
+      'Kari Telur Nusantara dengan irisan tomat merah, timun lalapan segar, daun kemangi, dan tempe bacem rempah—hidangan sehat spesial chef rendah lemak.',
+    image: './assets/eggs-curry.png',
+    category: 'nusantara',
+    featured: true,
+    isSpicy: true,
+    hasPeanut: false,
+    cardScale: 1.18,
+    heroScale: 1.14,
+  },
+
+  // Bakaran Category
+  {
+    id: 'sate-taichan-pedas',
+    name: 'Sate Taichan',
+    subtitle: 'Bawang & cabai',
+    price: 36000,
+    prepTime: '16 Menit',
+    region: 'Jakarta',
+    regionKey: 'jawa',
+    calories: '340 kkal',
+    caloriesNum: 340,
+    description:
+      'Sate ayam panggang gurih marinasi jeruk nipis dan bawang putih, disajikan dengan taburan rempah pedas menyegarkan tanpa bumbu kacang.',
+    image: './assets/crab-ramen.png',
+    category: 'bakaran',
+    featured: true,
+    isSpicy: true,
+    hasPeanut: false,
+    cardScale: 1.05,
+    heroScale: 1.02,
+  },
+  {
+    id: 'ayam-panggang-madu',
+    name: 'Ayam Madu',
+    subtitle: 'Panggang manis',
+    price: 44000,
+    prepTime: '18 Menit',
+    region: 'Bandung, Jawa Barat',
+    regionKey: 'jawa',
+    calories: '410 kkal',
+    caloriesNum: 410,
+    description:
+      'Ayam panggang olesan madu hutan dan ketumbar sangrai dengan pendamping sayuran hijau renyah dan tomat ceri manis.',
+    image: './assets/chicken-slice.png',
+    category: 'bakaran',
+    isSpicy: false,
+    hasPeanut: false,
+    cardScale: 1.02,
+  },
+  {
+    id: 'telur-balado-tempe',
+    name: 'Telur Balado',
+    subtitle: 'Tempe & sambal',
+    price: 30000,
+    prepTime: '20 Menit',
+    region: 'Padang, Sumatera Barat',
+    regionKey: 'padang',
+    calories: '355 kkal',
+    caloriesNum: 355,
+    description:
+      'Telur mata sapi tabur rempah balado khas Minang dipadu tempe bacem manis gurih, irisan tomat, dan timun lalapan dingin.',
+    image: './assets/eggs-curry.png',
+    category: 'bakaran',
+    isSpicy: true,
+    hasPeanut: false,
+    cardScale: 1.14,
+  },
+
+  // Jajanan Category
+  {
+    id: 'tempe-bacem-bowl',
+    name: 'Tempe Bacem',
+    subtitle: 'Gula aren & kemangi',
+    price: 28000,
+    prepTime: '15 Menit',
+    region: 'Solo, Jawa Tengah',
+    regionKey: 'jawa',
+    calories: '310 kkal',
+    caloriesNum: 310,
+    description:
+      'Tempe bacem rebusan air kelapa dan gula aren disajikan hangat bersama telur setengah matang, kemangi harum, dan tomat segar.',
+    image: './assets/eggs-curry.png',
+    category: 'jajanan',
+    featured: true,
+    isSpicy: false,
+    hasPeanut: false,
+    cardScale: 1.16,
+    heroScale: 1.12,
+  },
+  {
+    id: 'sate-lilit-bali',
+    name: 'Sate Lilit Bali',
+    subtitle: 'Base genep',
+    price: 40000,
+    prepTime: '19 Menit',
+    region: 'Denpasar, Bali',
+    regionKey: 'bali',
+    calories: '380 kkal',
+    caloriesNum: 380,
+    description:
+      'Sate rempah khas Bali berbumbu base genep serai dan daun jeruk, dipanggang sempurna hingga harum menggugah selera.',
+    image: './assets/crab-ramen.png',
+    category: 'jajanan',
+    isSpicy: true,
+    hasPeanut: false,
+    cardScale: 1.04,
+  },
+  {
+    id: 'ayam-suwir-kemangi',
+    name: 'Ayam Kemangi',
+    subtitle: 'Rica Manado',
+    price: 35000,
+    prepTime: '14 Menit',
+    region: 'Manado, Sulawesi Utara',
+    regionKey: 'sulawesi',
+    calories: '330 kkal',
+    caloriesNum: 330,
+    description:
+      'Potongan ayam panggang bumbu rica ringan khas Manado ditemani bayam segar, kemangi aromatik, dan irisan tomat ceri.',
+    image: './assets/chicken-slice.png',
+    category: 'jajanan',
+    isSpicy: true,
+    hasPeanut: false,
+    cardScale: 1.02,
+  },
+
+  // Segar Category
+  {
+    id: 'lalapan-ayam-segar',
+    name: 'Lalapan Ayam',
+    subtitle: 'Bayam & tomat ceri',
+    price: 37000,
+    prepTime: '15 Menit',
+    region: 'Bogor, Jawa Barat',
+    regionKey: 'jawa',
+    calories: '320 kkal',
+    caloriesNum: 320,
+    description:
+      'Hidangan ayam panggang tinggi protein di atas lalapan hijau organik segar—pilihan ringan penuh nutrisi untuk makan siang.',
+    image: './assets/chicken-slice.png',
+    category: 'minuman',
+    featured: true,
+    isSpicy: false,
+    hasPeanut: false,
+    cardScale: 1.04,
+    heroScale: 1.02,
+  },
+  {
+    id: 'bowl-sehat-kemangi',
+    name: 'Bowl Kemangi',
+    subtitle: 'Timun & telur',
+    price: 31000,
+    prepTime: '18 Menit',
+    region: 'Ubud, Bali',
+    regionKey: 'bali',
+    calories: '295 kkal',
+    caloriesNum: 295,
+    description:
+      'Perpaduan timun segar, tomat matang, telur kampung, dan tempe rempah rendah kalori yang dirancang untuk menjaga energi.',
+    image: './assets/eggs-curry.png',
+    category: 'minuman',
+    isSpicy: false,
+    hasPeanut: false,
+    cardScale: 1.14,
+  },
+  {
+    id: 'sate-rempah-jeruk',
+    name: 'Sate Jeruk',
+    subtitle: 'Marinasi limau',
+    price: 39000,
+    prepTime: '17 Menit',
+    region: 'Surabaya, Jawa Timur',
+    regionKey: 'jawa',
+    calories: '360 kkal',
+    caloriesNum: 360,
+    description:
+      'Tusuk sate panggang rendah minyak dengan perasan jeruk limau dan herba peterseli segar.',
+    image: './assets/crab-ramen.png',
+    category: 'minuman',
+    isSpicy: false,
+    hasPeanut: false,
+    cardScale: 1.04,
+  },
+];
+
+export const PROMO_VOUCHERS: PromoVoucher[] = [
+  {
+    code: 'NUSANTARA20',
+    title: 'Diskon Nusantara 20%',
+    description: 'Berlaku untuk semua menu masakan Indonesia',
+    discountPercent: 20,
+    minSpend: 30000,
+  },
+  {
+    code: 'SEHAT10',
+    title: 'Hemat Sehat 10%',
+    description: 'Minimal belanja ringan untuk makan siang',
+    discountPercent: 10,
+    minSpend: 15000,
+  },
+  {
+    code: 'RAJANUSANTARA30',
+    title: 'Hadiah Misi 30% + Ongkir',
+    description: 'Terbuka saat mengoleksi 2+ stempel daerah',
+    discountPercent: 30,
+    minSpend: 25000,
+    freeDelivery: true,
+  },
+];
+
+export const INITIAL_CHAT_MESSAGES: ChatMessage[] = [
+  {
+    id: 'welcome-1',
+    sender: 'chef',
+    text: 'Halo! Saya AI Chef Dapur Nusantara. Coba tulis misal "makan siang pedas di bawah 40rb" atau "menu rendah kalori tanpa kacang" — saya bisa langsung siapkan rekomendasinya ke keranjang!',
+    time: 'Baru saja',
+  },
+];
+
+export function formatRupiah(amount: number): string {
+  return `Rp ${amount.toLocaleString('id-ID')}`;
+}
