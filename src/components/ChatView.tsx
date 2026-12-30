@@ -15,11 +15,11 @@ export interface ChatViewProps {
   ) => void;
 }
 
-const QUICK_REPLIES = [
-  'Pedas di bawah 40rb',
-  'Menu rendah kalori',
-  'Masakan Bali tanpa kacang',
-  'Minuman hangat',
+const QUICK_REPLIES: { label: string; prompt: string }[] = [
+  { label: 'Pedas < 40rb', prompt: 'Makan siang pedas di bawah 40rb' },
+  { label: 'Rendah kalori', prompt: 'Menu diet rendah kalori' },
+  { label: 'Khas Bali', prompt: 'Rekomendasi masakan Bali tanpa kacang' },
+  { label: 'Minuman hangat', prompt: 'Rekomendasi minuman hangat rempah' },
 ];
 
 /**
@@ -163,18 +163,18 @@ export function ChatView({
         })}
       </div>
 
-      {/* Compact Single-Row Quick Replies + Input */}
+      {/* Compact 2x2 Quick Replies (All 4 fully visible on desktop & mobile, zero clipping) */}
       <div className="shrink-0 space-y-2">
-        <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-0.5">
-          {QUICK_REPLIES.map((prompt) => (
+        <div className="grid grid-cols-2 gap-1.5">
+          {QUICK_REPLIES.map((item) => (
             <button
-              key={prompt}
+              key={item.label}
               type="button"
               disabled={sending}
-              onClick={() => onSendMessage(prompt)}
-              className="shrink-0 cursor-pointer rounded-full border border-white/70 bg-white/62 px-2.5 py-1 text-[10px] font-semibold text-[#182820] transition-colors hover:bg-[#182820] hover:text-white"
+              onClick={() => onSendMessage(item.prompt)}
+              className="truncate cursor-pointer rounded-full border border-white/70 bg-white/65 px-2.5 py-1 text-center text-[10px] font-semibold text-[#182820] transition-colors hover:bg-[#182820] hover:text-white"
             >
-              {prompt}
+              {item.label}
             </button>
           ))}
         </div>
