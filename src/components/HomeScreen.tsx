@@ -162,7 +162,14 @@ export function HomeScreen({
   const liveOrder = orders.find((o) => o.status !== 'Tiba') ?? null;
 
   return (
-    <div className="phone-glass-home relative flex h-full min-h-0 w-full max-w-[390px] flex-col justify-between overflow-visible rounded-[32px] px-4.5 pt-4 pb-3.5 lg:h-auto lg:min-h-[756px] lg:w-[356px] lg:max-w-[356px] lg:rounded-[38px] lg:px-5.5 lg:pt-6 lg:pb-5">
+    <div className="phone-glass-home relative flex h-full min-h-0 w-full max-w-[390px] flex-col justify-between overflow-visible rounded-[32px] px-5 pt-4.5 pb-4 lg:h-auto lg:min-h-[784px] lg:w-[360px] lg:max-w-[360px] lg:rounded-[38px] lg:px-6 lg:pt-7 lg:pb-5.5">
+      {/* Break-out Floating Cart Badge protruding top-right */}
+      <FloatingCartBadge
+        count={cartCount}
+        onClick={onOpenCart}
+        pulseKey={cartPulseKey}
+      />
+
       {/* Subtle Batik Kawung geometric heritage corner pattern */}
       <div
         aria-hidden="true"
@@ -174,8 +181,8 @@ export function HomeScreen({
       />
 
       <div className="relative z-10 flex min-h-0 flex-1 flex-col overflow-visible">
-        {/* Original Clean 3-Part Editorial Header: Menu | Location Pill | In-Frame Cart */}
-        <header className="flex items-center justify-between gap-2">
+        {/* Clean Editorial Header: Menu | Location Pill (with right clearance for floating cart) */}
+        <header className="flex items-center gap-2.5 pr-11">
           <motion.button
             type="button"
             whileTap={{ scale: 0.9 }}
@@ -184,14 +191,14 @@ export function HomeScreen({
             className="group flex h-9 w-9 shrink-0 cursor-pointer flex-col items-center justify-center gap-[5px] rounded-full border border-white/65 bg-white/48 backdrop-blur-md transition-colors hover:bg-white/80"
           >
             <span className="h-[1.8px] w-[16px] rounded-full bg-[#182820] transition-all group-hover:w-[18px]" />
-            <span className="h-[1.8px] w-[10px] self-start ml-2.5 rounded-full bg-[#C86D3B] transition-all group-hover:w-[16px]" />
+            <span className="ml-2.5 h-[1.8px] w-[10px] self-start rounded-full bg-[#C86D3B] transition-all group-hover:w-[16px]" />
           </motion.button>
 
           <button
             type="button"
             onClick={onOpenAddressPicker}
             aria-label="Pilih alamat dan cabang dapur"
-            className="flex min-w-0 flex-1 cursor-pointer items-center justify-center gap-1 rounded-full border border-white/65 bg-white/48 px-2.5 py-1.5 text-[10.5px] font-semibold text-[#1E2A24] backdrop-blur-md transition-colors hover:bg-white/75"
+            className="flex min-w-0 cursor-pointer items-center gap-1 rounded-full border border-white/65 bg-white/48 px-3 py-1.5 text-[10.5px] font-semibold text-[#1E2A24] backdrop-blur-md transition-colors hover:bg-white/75"
           >
             <MapPin className="h-3 w-3 shrink-0 text-[#C86D3B]" />
             <span className="truncate">
@@ -199,12 +206,6 @@ export function HomeScreen({
             </span>
             <ChevronDown className="h-3 w-3 shrink-0 opacity-60" />
           </button>
-
-          <FloatingCartBadge
-            count={cartCount}
-            onClick={onOpenCart}
-            pulseKey={cartPulseKey}
-          />
         </header>
 
         <AnimatePresence mode="wait">
@@ -268,7 +269,7 @@ export function HomeScreen({
                 </section>
               </div>
 
-              {/* Paginated Cards — INVERTED: Top Spotlight Horizontal + Bottom 2-Column Grid */}
+              {/* Paginated Cards — Generous spacing between Spotlight Card & 2-Column Grid */}
               <AnimatePresence mode="wait" custom={pageDirection}>
                 <motion.div
                   key={`${activeCategory}-page-${safePage}`}
@@ -276,7 +277,7 @@ export function HomeScreen({
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: pageDirection * -24 }}
                   transition={{ type: 'spring', stiffness: 260, damping: 24 }}
-                  className="mt-2.5 flex flex-1 flex-col justify-center space-y-2.5 overflow-visible lg:mt-4 lg:min-h-[348px] lg:flex-none lg:justify-start lg:space-y-4"
+                  className="mt-3.5 flex flex-1 flex-col justify-center space-y-4 overflow-visible lg:mt-5 lg:min-h-[378px] lg:flex-none lg:justify-start lg:space-y-6"
                 >
                   {spotlightDish && (
                     <div className="overflow-visible">
@@ -289,7 +290,7 @@ export function HomeScreen({
                   )}
 
                   {gridDishes.length > 0 && (
-                    <div className="grid grid-cols-2 gap-3 overflow-visible lg:gap-3.5">
+                    <div className="grid grid-cols-2 gap-3.5 overflow-visible lg:gap-4">
                       {gridDishes.map((dish) => (
                         <FoodCardVertical
                           key={dish.id}

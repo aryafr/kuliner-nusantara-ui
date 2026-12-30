@@ -8,7 +8,8 @@ export interface AddToCartPillProps {
 }
 
 /**
- * In-frame ergonomic Deep Pandan primary CTA button with warm Terracotta icon pill.
+ * Floating break-out Deep Pandan CTA pill protruding playfully past the right
+ * glass bezel on desktop (with Terracotta + accent) for signature spatial depth.
  */
 export function AddToCartPill({
   onAdd,
@@ -19,13 +20,16 @@ export function AddToCartPill({
     <motion.button
       type="button"
       onClick={onAdd}
-      whileHover={{ scale: 1.02 }}
+      whileHover={{ scale: 1.03, x: 2 }}
       whileTap={{ scale: 0.96 }}
       transition={{ type: 'spring', stiffness: 320, damping: 20 }}
-      className="group relative flex h-[48px] flex-1 cursor-pointer items-center justify-between gap-2 rounded-full bg-[#182820] pr-2 pl-4.5 text-white shadow-[0_14px_28px_-8px_rgba(24,40,32,0.48)] lg:h-[50px]"
+      className="group relative -mr-[8px] flex h-[50px] flex-1 cursor-pointer items-center justify-between gap-2.5 bg-[#182820] pr-2.5 pl-5 text-white shadow-[0_18px_32px_-8px_rgba(24,40,32,0.52)] lg:-mr-[34px] lg:h-[54px]"
+      style={{
+        borderRadius: '26px 30px 30px 10px',
+      }}
     >
       <div className="flex flex-col items-start leading-tight">
-        <span className="text-[11.5px] font-bold tracking-[0.01em] whitespace-nowrap">
+        <span className="text-[11.5px] font-bold tracking-[0.01em] whitespace-nowrap lg:text-[12px]">
           {justAdded ? 'Ditambahkan!' : 'Pesan Sekarang'}
         </span>
         {priceLabel && !justAdded && (
@@ -38,12 +42,12 @@ export function AddToCartPill({
       <motion.span
         animate={justAdded ? { rotate: 360, scale: [1, 1.15, 1] } : { rotate: 0, scale: 1 }}
         transition={{ type: 'spring', stiffness: 280, damping: 18 }}
-        className="flex h-[32px] w-[32px] shrink-0 items-center justify-center rounded-full bg-[#C86D3B] text-white shadow-sm transition-transform group-hover:scale-105"
+        className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-full bg-[#C86D3B] text-white shadow-md transition-transform group-hover:scale-105"
       >
         {justAdded ? (
-          <Check className="h-[15px] w-[15px]" strokeWidth={2.6} />
+          <Check className="h-[16px] w-[16px]" strokeWidth={2.6} />
         ) : (
-          <Plus className="h-[15px] w-[15px]" strokeWidth={2.6} />
+          <Plus className="h-[16px] w-[16px]" strokeWidth={2.6} />
         )}
       </motion.span>
     </motion.button>

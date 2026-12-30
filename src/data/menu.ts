@@ -445,8 +445,8 @@ export const DISHES: DishItem[] = [
   },
   {
     id: 'martabak-pandan',
-    name: 'Martabak Pandan',
-    subtitle: 'Keju, cokelat & kacang panggang',
+    name: 'Martabak',
+    subtitle: 'Pandan keju cokelat',
     price: 32000,
     prepTime: '14 Menit',
     region: 'Bandung, Jawa Barat',

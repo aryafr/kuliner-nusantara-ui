@@ -64,7 +64,7 @@ export function HeroBowlDepth({
       ref={stageRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className="relative -mx-4 my-0 flex h-[196px] shrink-0 items-center justify-center select-none sm:h-[224px] lg:-mx-8 lg:my-0 lg:h-[258px]"
+      className="relative -mx-5 my-0 flex h-[204px] shrink-0 items-center justify-center select-none sm:h-[232px] lg:-mx-12 lg:my-1 lg:h-[296px]"
       style={{ perspective: 900 }}
     >
       {/* Layer 1: Soft directional ambient & contact shadow */}
@@ -74,10 +74,10 @@ export function HeroBowlDepth({
         initial={{ opacity: 0, scale: 0.85 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ type: 'spring', stiffness: 200, damping: 24 }}
-        className="pointer-events-none absolute top-[54%] left-[47%] h-[156px] w-[156px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(20,30,22,0.30)_0%,rgba(20,30,22,0.12)_48%,transparent_72%)] blur-[14px] lg:h-[205px] lg:w-[205px]"
+        className="pointer-events-none absolute top-[55%] left-[47%] h-[165px] w-[165px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(20,30,22,0.30)_0%,rgba(20,30,22,0.12)_48%,transparent_72%)] blur-[14px] lg:h-[240px] lg:w-[240px]"
       />
 
-      {/* Layer 2: Oversized Hero Bowl breaking past container width */}
+      {/* Layer 2: Dramatic Oversized Hero Bowl breaking proudly outside BOTH phone edges */}
       <motion.div
         style={{
           x: bowlX,
@@ -86,7 +86,7 @@ export function HeroBowlDepth({
           rotateY: bowlRotateY,
           transformStyle: 'preserve-3d',
         }}
-        className="relative z-20 flex h-[200px] w-[224px] items-center justify-center sm:h-[228px] sm:w-[258px] lg:h-[268px] lg:w-[306px]"
+        className="relative z-20 flex h-[212px] w-[240px] items-center justify-center sm:h-[242px] sm:w-[274px] lg:h-[318px] lg:w-[366px]"
       >
         <motion.img
           key={dish.id}
@@ -103,11 +103,11 @@ export function HeroBowlDepth({
         />
       </motion.div>
 
-      {/* Layer 3a: Bottom-left floating baby spinach leaf */}
+      {/* Layer 3a: Bottom-left floating baby spinach leaf breaking outside left bezel */}
       <motion.div
         aria-hidden="true"
         style={{ x: leafNearX, y: leafNearY }}
-        className="pointer-events-none absolute -bottom-[8px] left-[2px] z-30 h-[56px] w-[50px] lg:-bottom-[20px] lg:-left-[20px] lg:h-[82px] lg:w-[72px]"
+        className="pointer-events-none absolute -bottom-[8px] left-[2px] z-30 h-[56px] w-[50px] lg:-bottom-[18px] lg:-left-[10px] lg:h-[82px] lg:w-[74px]"
       >
         <motion.img
           src="./assets/leaf-spinach.webp"
@@ -131,11 +131,11 @@ export function HeroBowlDepth({
         />
       </motion.div>
 
-      {/* Layer 3b: Right-side floating basil leaf */}
+      {/* Layer 3b: Right-side floating basil leaf breaking outside right bezel */}
       <motion.div
         aria-hidden="true"
         style={{ x: leafNearX, y: leafNearY }}
-        className="pointer-events-none absolute right-[2px] bottom-[12px] z-30 h-[48px] w-[40px] lg:-right-[24px] lg:bottom-[22px] lg:h-[70px] lg:w-[56px]"
+        className="pointer-events-none absolute right-[2px] bottom-[12px] z-30 h-[48px] w-[40px] lg:-right-[12px] lg:bottom-[18px] lg:h-[72px] lg:w-[58px]"
       >
         <motion.img
           src="./assets/leaf-basil.webp"

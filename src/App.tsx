@@ -552,7 +552,7 @@ export function App() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.97 }}
                   transition={{ type: 'spring', stiffness: 260, damping: 24 }}
-                  className="h-full w-full max-w-[390px] overflow-visible lg:h-auto lg:max-w-[356px]"
+                  className="h-full w-full max-w-[390px] overflow-visible lg:h-auto lg:max-w-[360px]"
                 >
                   <HomeScreen
                     {...sharedHomeProps}
@@ -567,7 +567,7 @@ export function App() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.97 }}
                   transition={{ type: 'spring', stiffness: 260, damping: 24 }}
-                  className="h-full w-full max-w-[390px] overflow-visible lg:h-auto lg:max-w-[356px]"
+                  className="h-full w-full max-w-[390px] overflow-visible lg:h-auto lg:max-w-[360px]"
                 >
                   <ProductDetailScreen
                     dish={selectedDish}

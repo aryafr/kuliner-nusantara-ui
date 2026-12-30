@@ -13,8 +13,8 @@ export interface FoodCardVerticalProps {
 }
 
 /**
- * Editorial 2-Column Dish Card with Fraunces Serif dish title,
- * overflowing circular plate, and Terracotta heart micro-interaction.
+ * Editorial 2-Column Dish Card with generous plate clearance,
+ * crisp Fraunces serif title (zero ellipsis), and Terracotta heart toggle.
  */
 export function FoodCardVertical({
   dish,
@@ -27,10 +27,10 @@ export function FoodCardVertical({
     <GlassCard
       interactive
       onClick={() => onSelect(dish)}
-      className="group relative mt-[30px] flex cursor-pointer flex-col justify-between px-3 pt-[58px] pb-2.5 lg:mt-[38px] lg:px-3.5 lg:pt-[70px] lg:pb-3.5"
+      className="group relative mt-[36px] flex cursor-pointer flex-col justify-between px-3 pt-[58px] pb-3 lg:mt-[46px] lg:px-3.5 lg:pt-[68px] lg:pb-3.5"
     >
-      {/* Overflowing circular top-down plate */}
-      <div className="pointer-events-none absolute -top-[34px] left-1/2 z-10 h-[92px] w-[92px] -translate-x-1/2 lg:-top-[44px] lg:h-[110px] lg:w-[110px]">
+      {/* Overflowing circular top-down plate with clean clearance above card */}
+      <div className="pointer-events-none absolute -top-[34px] left-1/2 z-10 h-[86px] w-[86px] -translate-x-1/2 lg:-top-[42px] lg:h-[104px] lg:w-[104px]">
         <motion.img
           layoutId={enableLayoutMorph ? `dish-image-${dish.id}` : undefined}
           src={dish.image}
@@ -47,17 +47,17 @@ export function FoodCardVertical({
 
       {/* Editorial text hierarchy */}
       <div className="mt-1">
-        <h3 className="font-editorial truncate text-[14.5px] font-bold tracking-[-0.015em] text-[#161E1A] lg:text-[15.5px]">
+        <h3 className="font-editorial truncate text-[13.5px] font-bold tracking-[-0.015em] text-[#161E1A] lg:text-[14.2px]">
           {dish.name}
         </h3>
-        <p className="mt-0.5 truncate text-[10px] font-medium text-[#6C6760] lg:text-[10.5px]">
+        <p className="mt-0.5 truncate text-[10px] font-medium text-[#6C6760]">
           {dish.subtitle}
         </p>
       </div>
 
       {/* Price + Heart micro-interaction */}
-      <div className="mt-2 flex items-center justify-between lg:mt-2.5">
-        <span className="text-[12px] font-extrabold tracking-[-0.01em] text-[#182820]">
+      <div className="mt-2.5 flex items-center justify-between lg:mt-3">
+        <span className="text-[11.5px] font-extrabold tracking-[-0.01em] text-[#182820] lg:text-[12px]">
           {formatRupiah(dish.price)}
         </span>
 

@@ -98,7 +98,7 @@ export function ProductDetailScreen({
   const totalPrice = (dish.price + addonsUnitPrice) * quantity;
 
   return (
-    <div className="phone-glass-detail relative flex h-full min-h-0 w-full max-w-[390px] flex-col justify-between overflow-visible rounded-[32px] px-5 pt-4 pb-4 lg:h-auto lg:min-h-[756px] lg:w-[356px] lg:max-w-[356px] lg:rounded-[38px] lg:px-5.5 lg:pt-6 lg:pb-5">
+    <div className="phone-glass-detail relative flex h-full min-h-0 w-full max-w-[390px] flex-col justify-between overflow-visible rounded-[32px] px-5 pt-4.5 pb-4 lg:h-auto lg:min-h-[784px] lg:w-[360px] lg:max-w-[360px] lg:rounded-[38px] lg:px-6 lg:pt-7 lg:pb-5.5">
       {/* Subtle Batik Kawung heritage corner pattern */}
       <div
         aria-hidden="true"
