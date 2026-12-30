@@ -249,7 +249,7 @@ export function CaseStudyDrawer({ open, onClose }: CaseStudyDrawerProps) {
                   Arya Fathul Ramadhan
                 </p>
                 <p className="text-[10px] font-medium text-[#7A7571]">
-                  UI/UX Engineer &amp; Creative Frontend • Open for Projects
+                  Full-Stack &amp; UI/UX Engineer • Design, Build &amp; Deploy
                 </p>
               </div>
 
