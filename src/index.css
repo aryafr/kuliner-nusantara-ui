@@ -22,7 +22,7 @@
   }
 }
 
-/* Dreamy Gaussian-blurred mesh gradient backdrop matching the reference aesthetic */
+/* Dreamy Gaussian-blurred mesh gradient backdrop — Warm Peach (Default Day) */
 .mesh-backdrop {
   background-color: #EAE4DD;
   background-image:
@@ -31,6 +31,47 @@
     radial-gradient(ellipse 65% 60% at 88% 82%, rgba(196, 212, 175, 0.88) 0%, rgba(212, 222, 200, 0.45) 52%, transparent 82%),
     radial-gradient(ellipse 55% 50% at 78% 18%, rgba(206, 203, 198, 0.72) 0%, transparent 72%),
     radial-gradient(ellipse 45% 45% at 50% 48%, rgba(243, 239, 234, 0.65) 0%, transparent 75%);
+  transition: background-color 0.5s ease;
+}
+
+/* Sage Night ambient mesh backdrop — Moody Editorial Showcase */
+.mesh-backdrop-night {
+  background-color: #141917;
+  background-image:
+    radial-gradient(ellipse 62% 54% at 16% 16%, rgba(120, 74, 56, 0.52) 0%, rgba(82, 54, 44, 0.22) 50%, transparent 78%),
+    radial-gradient(ellipse 58% 55% at 20% 86%, rgba(68, 92, 74, 0.54) 0%, rgba(44, 60, 48, 0.24) 52%, transparent 80%),
+    radial-gradient(ellipse 65% 60% at 86% 80%, rgba(88, 114, 86, 0.58) 0%, rgba(56, 74, 58, 0.26) 52%, transparent 82%),
+    radial-gradient(ellipse 55% 50% at 82% 16%, rgba(58, 66, 72, 0.58) 0%, transparent 72%),
+    radial-gradient(ellipse 48% 48% at 50% 50%, rgba(34, 42, 38, 0.65) 0%, transparent 76%);
+  transition: background-color 0.5s ease;
+}
+
+.mesh-backdrop-night .phone-glass-home {
+  background: linear-gradient(
+    172deg,
+    rgba(255, 243, 236, 0.9) 0%,
+    rgba(250, 243, 237, 0.86) 50%,
+    rgba(249, 244, 235, 0.9) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 38px 90px -18px rgba(0, 0, 0, 0.62),
+    0 14px 32px -12px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.82);
+}
+
+.mesh-backdrop-night .phone-glass-detail {
+  background: linear-gradient(
+    172deg,
+    rgba(238, 242, 235, 0.9) 0%,
+    rgba(243, 242, 238, 0.86) 50%,
+    rgba(245, 239, 232, 0.9) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 38px 90px -18px rgba(0, 0, 0, 0.62),
+    0 14px 32px -12px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.82);
 }
 
 /* Mobile phone shell translucent frosted glass */

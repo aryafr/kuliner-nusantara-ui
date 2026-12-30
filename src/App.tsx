@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, LayoutGroup, motion } from 'framer-motion';
-import { Columns2, Smartphone } from 'lucide-react';
+import { Columns2, Moon, Palette, Smartphone, Sun } from 'lucide-react';
 import { AddressPickerModal } from './components/AddressPickerModal';
 import { AuthModal } from './components/AuthModal';
 import { CartDrawer } from './components/CartDrawer';
+import { CaseStudyDrawer } from './components/CaseStudyDrawer';
 import { HomeScreen } from './components/HomeScreen';
 import { MenuDrawer } from './components/MenuDrawer';
 import { OrderTrackingSheet } from './components/OrderTrackingSheet';
@@ -38,6 +39,7 @@ import type {
 } from './types/food';
 
 type ViewMode = 'showcase' | 'interactive';
+type AmbientTheme = 'warm' | 'night';
 
 const FALLBACK_USER: UserProfile = {
   id: 'user-guest-arya',
@@ -52,6 +54,8 @@ const FALLBACK_USER: UserProfile = {
 
 export function App() {
   const [viewMode, setViewMode] = useState<ViewMode>('showcase');
+  const [ambientTheme, setAmbientTheme] = useState<AmbientTheme>('warm');
+  const [caseStudyOpen, setCaseStudyOpen] = useState(false);
   const [activeCategory, setActiveCategory] = useState<CategoryId>('nusantara');
   const [activeTab, setActiveTab] = useState<NavTabId>('home');
   const [selectedDish, setSelectedDish] = useState<DishItem>(
@@ -385,50 +389,101 @@ export function App() {
     onClaimLoyaltyVoucher: handleClaimLoyaltyVoucher,
   };
 
-  return (
-    <div className="mesh-backdrop relative flex min-h-screen w-full flex-col items-center justify-center px-6 py-10 sm:px-10">
-      {/* Subtle floating mode switcher on desktop */}
-      <div className="mb-7 hidden items-center gap-1 rounded-full border border-white/55 bg-white/38 p-1 shadow-[0_10px_28px_-12px_rgba(60,48,38,0.18)] backdrop-blur-xl lg:flex">
-        <button
-          type="button"
-          onClick={() => setViewMode('showcase')}
-          className={`relative flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition-colors ${
-            viewMode === 'showcase' ? 'text-white' : 'text-[#3A3633] hover:text-black'
-          }`}
-        >
-          {viewMode === 'showcase' && (
-            <motion.span
-              layoutId="view-mode-pill"
-              transition={{ type: 'spring', stiffness: 300, damping: 25 }}
-              className="absolute inset-0 rounded-full bg-[#0D0D0D]"
-            />
-          )}
-          <Columns2 className="relative z-10 h-3.5 w-3.5" />
-          <span className="relative z-10">Dual Showcase</span>
-        </button>
+  const isNight = ambientTheme === 'night';
 
-        <button
-          type="button"
-          onClick={() => {
-            setViewMode('interactive');
-            setMobileScreen('home');
-          }}
-          className={`relative flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition-colors ${
-            viewMode === 'interactive'
-              ? 'text-white'
-              : 'text-[#3A3633] hover:text-black'
+  return (
+    <div
+      className={`${
+        isNight ? 'mesh-backdrop-night' : 'mesh-backdrop'
+      } relative flex min-h-screen w-full flex-col items-center justify-center px-6 py-10 sm:px-10`}
+    >
+      {/* Top Floating Controls: View Mode Switcher + Ambient Mesh Theme Toggle */}
+      <div className="mb-7 flex flex-wrap items-center justify-center gap-2.5">
+        <div
+          className={`hidden items-center gap-1 rounded-full border p-1 shadow-[0_10px_28px_-12px_rgba(30,24,18,0.25)] backdrop-blur-xl lg:flex ${
+            isNight
+              ? 'border-white/15 bg-white/10'
+              : 'border-white/55 bg-white/38'
           }`}
         >
-          {viewMode === 'interactive' && (
-            <motion.span
-              layoutId="view-mode-pill"
-              transition={{ type: 'spring', stiffness: 300, damping: 25 }}
-              className="absolute inset-0 rounded-full bg-[#0D0D0D]"
-            />
+          <button
+            type="button"
+            onClick={() => setViewMode('showcase')}
+            className={`relative flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition-colors ${
+              viewMode === 'showcase'
+                ? 'text-white'
+                : isNight
+                  ? 'text-white/75 hover:text-white'
+                  : 'text-[#3A3633] hover:text-black'
+            }`}
+          >
+            {viewMode === 'showcase' && (
+              <motion.span
+                layoutId="view-mode-pill"
+                transition={{ type: 'spring', stiffness: 300, damping: 25 }}
+                className="absolute inset-0 rounded-full bg-[#0D0D0D]"
+              />
+            )}
+            <Columns2 className="relative z-10 h-3.5 w-3.5" />
+            <span className="relative z-10">Dual Showcase</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setViewMode('interactive');
+              setMobileScreen('home');
+            }}
+            className={`relative flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition-colors ${
+              viewMode === 'interactive'
+                ? 'text-white'
+                : isNight
+                  ? 'text-white/75 hover:text-white'
+                  : 'text-[#3A3633] hover:text-black'
+            }`}
+          >
+            {viewMode === 'interactive' && (
+              <motion.span
+                layoutId="view-mode-pill"
+                transition={{ type: 'spring', stiffness: 300, damping: 25 }}
+                className="absolute inset-0 rounded-full bg-[#0D0D0D]"
+              />
+            )}
+            <Smartphone className="relative z-10 h-3.5 w-3.5" />
+            <span className="relative z-10">Mode Interaktif</span>
+          </button>
+        </div>
+
+        {/* Ambient Mesh Theme Toggle: Warm Peach <-> Sage Night */}
+        <motion.button
+          type="button"
+          whileTap={{ scale: 0.94 }}
+          onClick={() =>
+            setAmbientTheme((prev) => (prev === 'warm' ? 'night' : 'warm'))
+          }
+          aria-label={
+            isNight
+              ? 'Ganti tema ke Warm Peach (Siang Hangat)'
+              : 'Ganti tema ke Sage Night (Malam Elegan)'
+          }
+          className={`flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-2 text-[11.5px] font-semibold shadow-[0_10px_28px_-12px_rgba(30,24,18,0.22)] backdrop-blur-xl transition-colors ${
+            isNight
+              ? 'border-white/20 bg-white/12 text-[#E8EEE4] hover:bg-white/20'
+              : 'border-white/55 bg-white/42 text-[#222222] hover:bg-white/70'
+          }`}
+        >
+          {isNight ? (
+            <>
+              <Moon className="h-3.5 w-3.5 text-[#D4DEC8]" />
+              <span>Sage Night</span>
+            </>
+          ) : (
+            <>
+              <Sun className="h-3.5 w-3.5 text-[#C48236]" />
+              <span>Warm Peach</span>
+            </>
           )}
-          <Smartphone className="relative z-10 h-3.5 w-3.5" />
-          <span className="relative z-10">Mode Interaktif</span>
-        </button>
+        </motion.button>
       </div>
 
       {/* Main Stage */}
@@ -566,6 +621,35 @@ export function App() {
         onUpdateQty={handleUpdateQty}
         onClearCart={() => setCart([])}
         onCheckout={handleCheckout}
+      />
+
+      {/* Subtle Floating Mini Branding Watermark / Case-Study Trigger */}
+      <motion.button
+        type="button"
+        whileHover={{ y: -2 }}
+        whileTap={{ scale: 0.95 }}
+        onClick={() => setCaseStudyOpen(true)}
+        aria-label="Buka Design System dan Case Study"
+        className={`fixed right-5 bottom-5 z-30 flex cursor-pointer items-center gap-2 rounded-full border px-3.5 py-2 text-[11px] font-semibold shadow-lg backdrop-blur-xl transition-colors ${
+          isNight
+            ? 'border-white/20 bg-white/12 text-white/90 hover:bg-white/20'
+            : 'border-white/65 bg-white/55 text-[#1A1A1A] hover:bg-white/85'
+        }`}
+      >
+        <Palette className="h-3.5 w-3.5" />
+        <span>Design System &amp; Info</span>
+        <span
+          className={`hidden text-[10px] sm:inline ${
+            isNight ? 'text-[#D4DEC8]' : 'text-[#6B6B6B]'
+          }`}
+        >
+          • Arya
+        </span>
+      </motion.button>
+
+      <CaseStudyDrawer
+        open={caseStudyOpen}
+        onClose={() => setCaseStudyOpen(false)}
       />
 
       {/* Subtle Floating Toast */}
