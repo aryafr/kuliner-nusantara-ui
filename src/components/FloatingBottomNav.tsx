@@ -16,7 +16,7 @@ const NAV_ITEMS: { id: NavTabId; label: string; icon: typeof Home }[] = [
 ];
 
 /**
- * Floating obsidian black pill dock with smooth animated active circle highlight.
+ * Floating Deep Pandan pill dock with warm Terracotta active accent pill.
  */
 export function FloatingBottomNav({
   activeTab,
@@ -26,7 +26,7 @@ export function FloatingBottomNav({
   return (
     <nav
       aria-label="Primary navigation"
-      className="relative z-20 flex h-[54px] w-full items-center justify-between rounded-full bg-[#0D0D0D] px-3 shadow-[0_18px_36px_-10px_rgba(13,13,13,0.45)] lg:h-[60px]"
+      className="relative z-20 flex h-[54px] w-full items-center justify-between rounded-[22px] bg-[#182820] px-2.5 shadow-[0_18px_36px_-10px_rgba(24,40,32,0.48)] lg:h-[58px]"
     >
       {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
         const isActive = activeTab === id;
@@ -38,20 +38,20 @@ export function FloatingBottomNav({
             whileTap={{ scale: 0.9 }}
             aria-label={label}
             aria-current={isActive ? 'page' : undefined}
-            className="relative flex h-[42px] w-[42px] cursor-pointer items-center justify-center rounded-full text-white/80 transition-colors hover:text-white"
+            className="relative flex h-[40px] flex-1 cursor-pointer items-center justify-center rounded-[15px] text-white/70 transition-colors hover:text-white"
           >
             {isActive && (
               <motion.span
                 layoutId={layoutGroupId}
                 transition={{ type: 'spring', stiffness: 280, damping: 24 }}
-                className="absolute inset-0 rounded-full bg-[#2B2B2B]"
+                className="absolute inset-0 rounded-[15px] bg-[#C86D3B] shadow-[0_6px_16px_-4px_rgba(200,109,59,0.55)]"
               />
             )}
             <Icon
-              className={`relative z-10 h-[19px] w-[19px] ${
-                isActive ? 'text-white' : 'text-white/80'
+              className={`relative z-10 h-[18px] w-[18px] ${
+                isActive ? 'text-white' : 'text-white/75'
               }`}
-              strokeWidth={1.65}
+              strokeWidth={1.75}
             />
           </motion.button>
         );

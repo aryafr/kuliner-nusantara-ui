@@ -1,28 +1,19 @@
-# Kuliner Nusantara — Interactive Glassmorphism Food App Showcase
+# LokaRasa — Modern Heritage Indonesian Culinary Showcase
 
-Konsep aplikasi pemesanan kuliner Indonesia bergaya **frosted glassmorphism**, animasi fisika **Framer Motion**, dan kedalaman **2.5D parallax** — dirancang khusus sebagai *showcase* portofolio UI/UX & Creative Frontend.
+**LokaRasa** (*"Rempah warisan, disajikan modern"*) adalah konsep aplikasi pemesanan kuliner Indonesia bergaya **Modern Heritage Glassmorphism** — memadukan tipografi editorial **Fraunces**, palet warna **Deep Pandan & Terracotta**, motif **Batik Kawung** halus, animasi fisika **Framer Motion**, dan **2.5D parallax** sebagai *showcase* portofolio UI/UX & Creative Frontend.
 
 ## Live Demo
-- **GitHub Pages:** `https://aryafr.github.io/kuliner-nusantara-ui/`
+- **GitHub Pages:** https://aryafr.github.io/kuliner-nusantara-ui/
 
-## Sorotan Desain & Interaksi
-- **Mesh Gradient & Glassmorphism Overflow**: Kartu kaca buram (`backdrop-filter: blur(24px)`) dengan `overflow-visible` agar piring makanan, daun herba melayang, tombol keranjang asimetris, dan CTA menembus batas kontainer.
-- **2 Mode Tampilan**: *Dual Showcase* (layar Home & Product Detail berdampingan) dan *Mode Interaktif* dengan *Shared Element Hero Morph* (`layoutId`).
-- **2.5D Antigravity Parallax**: Daun kemangi, bayam, sage, dan timi melayang sinusoidal mengikuti gerak kursor dengan bayangan arah realistis.
-- **Alur Interaktif Lengkap (100% Static Client-Side)**:
-  - Katalog **34 hidangan autentik Nusantara** (masing-masing dengan foto studio *top-down* unik) dalam 4 kategori (*Bakaran, Jajanan, Minuman, Nusantara*) dilengkapi **paging halus**, pencarian, & filter *Khusus Pedas*.
-  - Pemilih *Level Pedas*, *Quantity Stepper*, serta *Add-On Sambal & Topping Ekstra*.
-  - *Multi-Alamat & Cabang Dapur Terdekat* dengan kalkulasi ongkir otomatis.
-  - *Dompet Rasa* (Top Up instan + Voucher `NUSANTARA20`, `SEHAT10`, `RAJANUSANTARA30`).
-  - *AI Chef Nusantara* dengan kartu rekomendasi & tombol **Tambah ke Keranjang** langsung di chat.
-  - *Pre-Order*, *Pesanan Rombongan (-10%)*, simulasi *QRIS / Virtual Account*, serta *Lacak Pesanan Live* dengan peta rute beranimasi.
-  - *Misi Stempel 5 Daerah Nusantara* & simulasi *Email OTP* persisten di `localStorage`.
-
-## Tech Stack
-- **React 19 + TypeScript + Vite**
-- **Tailwind CSS v4**
-- **Framer Motion** (Spring physics & `layoutId` shared element transitions)
-- **Lucide React**
+## Identitas & Fitur Unggulan
+- **Modern Heritage Design System**: Tipografi *Fraunces + Plus Jakarta Sans*, palet *Deep Pandan* (`#182820`), *Terracotta Kunyit* (`#C86D3B`), *Gula Aren Gold* (`#D99B52`), motif Batik Kawung halus, dan dua suasana latar **Warm Rempah ↔ Malam Pandan**.
+- **Signature Nusantara Storytelling**:
+  - **Peta Pulau Asal Nusantara**: Siluet kepulauan Indonesia dengan *beacon* Terracotta menyala sesuai pulau asal hidangan (Sumatera, Jawa, Bali, Lombok, Sulawesi).
+  - **Flavor DNA Bars**: Indikator sensori animatif (*Gurih · Rempah · Pedas* / *Manis · Aroma · Segar*) yang beradaptasi untuk setiap menu.
+- **34 Menu Autentik Indonesia (100% WebP Transparan, Total 2,09 MB)**:
+  - Terbagi rapi ke 4 kategori (*Nusantara, Bakaran, Jajanan padat, Minuman & Es*) dengan **paging halus**, *preload*, dan *idle background prefetch*.
+- **Pengalaman Mobile Terkunci (`100dvh`)**: Di layar ponsel, antarmuka otomatis masuk mode satu layar penuh tanpa *scroll* dengan *Shared Element Hero Morph*.
+- **Interaksi Lengkap (100% Client-Side `localStorage`)**: Add-On adaptif (*Sambal / Topping Kue / Topping Es*), Multi-Alamat & cabang dapur, Dompet Rasa + Voucher, AI Chef dengan tombol tambah langsung ke keranjang, Pre-Order & Rombongan, simulasi QRIS/VA, Lacak Kurir Live, Misi Stempel 5 Daerah, dan Case-Study Design System Drawer.
 
 ## Menjalankan di Lokal
 ```bash

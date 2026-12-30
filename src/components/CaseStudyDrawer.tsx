@@ -19,11 +19,11 @@ export interface CaseStudyDrawerProps {
 }
 
 const PALETTE = [
-  { name: 'Warm Peach', hex: '#F5D8C8', role: 'Mesh Top-Left Glow' },
-  { name: 'Soft Cream', hex: '#F3EFEA', role: 'Glass Surface Base' },
-  { name: 'Muted Sage', hex: '#D4DEC8', role: 'Mesh Bottom-Right' },
-  { name: 'Obsidian Matte', hex: '#0D0D0D', role: 'Primary CTA & Dock' },
-  { name: 'Sage Night', hex: '#141917', role: 'Dark Ambient Backdrop' },
+  { name: 'Deep Pandan', hex: '#182820', role: 'Primary Action & Navigation' },
+  { name: 'Terracotta Kunyit', hex: '#C86D3B', role: 'Spice Accent & Origin Pin' },
+  { name: 'Gula Aren Gold', hex: '#D99B52', role: 'Rempah Bar & Badge' },
+  { name: 'Soft Cream', hex: '#F4EFE7', role: 'Frosted Glass Surface' },
+  { name: 'Malam Pandan', hex: '#111915', role: 'Dark Ambient Backdrop' },
 ];
 
 const TECH_STACK = [
@@ -32,7 +32,7 @@ const TECH_STACK = [
   'Tailwind CSS v4',
   'Framer Motion',
   'Vite',
-  'Lucide Icons',
+  'WebP Alpha Pipeline',
   'GitHub Pages',
 ];
 
@@ -70,15 +70,15 @@ export function CaseStudyDrawer({ open, onClose }: CaseStudyDrawerProps) {
             {/* Header */}
             <div className="flex items-start justify-between gap-3">
               <div>
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#0D0D0D] px-2.5 py-0.5 text-[9.5px] font-bold tracking-wide text-[#D4DEC8] uppercase">
-                  <Sparkles className="h-2.5 w-2.5" />
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#182820] px-2.5 py-0.5 text-[9.5px] font-bold tracking-wide text-[#D1DFCE] uppercase">
+                  <Sparkles className="h-2.5 w-2.5 text-[#D99B52]" />
                   UI/UX Case Study
                 </span>
-                <h2 className="mt-2 text-[18px] font-bold tracking-[-0.02em] text-[#111111]">
-                  Kuliner Nusantara
+                <h2 className="font-editorial mt-2 text-[22px] font-bold tracking-[-0.02em] text-[#182820]">
+                  LokaRasa<span className="text-[#C86D3B]">.</span>
                 </h2>
-                <p className="text-[11.5px] font-medium text-[#6B6B6B]">
-                  Frosted Glassmorphism &amp; 2.5D Motion Portfolio
+                <p className="text-[11.5px] font-medium text-[#6C6760]">
+                  Modern Heritage Glassmorphism &amp; 2.5D Motion
                 </p>
               </div>
 
@@ -86,7 +86,7 @@ export function CaseStudyDrawer({ open, onClose }: CaseStudyDrawerProps) {
                 type="button"
                 onClick={onClose}
                 aria-label="Tutup Design System"
-                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/65 bg-white/75 text-[#111111] hover:bg-white"
+                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/65 bg-white/75 text-[#182820] hover:bg-white"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -94,20 +94,18 @@ export function CaseStudyDrawer({ open, onClose }: CaseStudyDrawerProps) {
 
             {/* Scrollable Body */}
             <div className="my-4 flex-1 space-y-4 overflow-y-auto pr-1">
-              {/* Overview */}
               <p className="rounded-[20px] border border-white/75 bg-white/65 p-3.5 text-[11.5px] leading-relaxed text-[#4A4643]">
-                Eksplorasi desain antarmuka kuliner Indonesia dengan kartu kaca
-                buram (<code className="rounded bg-black/6 px-1">overflow-visible</code>),
-                34 aset fotografi studio <em>top-down</em> berpotongan melingkar
-                presisi, transisi <em>shared-element hero morph</em>, serta alur
-                pemesanan interaktif penuh di sisi klien.
+                Konsep aplikasi kuliner Indonesia bergaya <strong>Modern Heritage</strong>:
+                memadukan tipografi editorial <em>Fraunces</em>, motif Batik Kawung halus,
+                <strong> Peta Pulau Asal Nusantara</strong>, <strong>Flavor DNA</strong>,
+                serta 34 foto studio WebP transparan berkecepatan muat instan.
               </p>
 
               {/* Color Palette */}
               <div>
-                <h3 className="mb-2 flex items-center gap-1.5 text-[12px] font-bold text-[#111111]">
-                  <Palette className="h-3.5 w-3.5" />
-                  Palet Warna (Klik untuk Salin HEX)
+                <h3 className="mb-2 flex items-center gap-1.5 text-[12px] font-bold text-[#182820]">
+                  <Palette className="h-3.5 w-3.5 text-[#C86D3B]" />
+                  Palet Warna Rempah (Klik untuk Salin)
                 </h3>
                 <div className="grid grid-cols-1 gap-1.5">
                   {PALETTE.map((swatch) => {
@@ -125,7 +123,7 @@ export function CaseStudyDrawer({ open, onClose }: CaseStudyDrawerProps) {
                             style={{ backgroundColor: swatch.hex }}
                           />
                           <div>
-                            <p className="text-[11.5px] font-bold text-[#111111]">
+                            <p className="text-[11.5px] font-bold text-[#182820]">
                               {swatch.name}
                             </p>
                             <p className="text-[9.5px] text-[#7A7571]">
@@ -134,7 +132,7 @@ export function CaseStudyDrawer({ open, onClose }: CaseStudyDrawerProps) {
                           </div>
                         </div>
 
-                        <span className="flex items-center gap-1 rounded-full bg-black/6 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#222222]">
+                        <span className="flex items-center gap-1 rounded-full bg-black/6 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#182820]">
                           {copied ? (
                             <>
                               <Check className="h-3 w-3 text-emerald-600" />
@@ -156,43 +154,43 @@ export function CaseStudyDrawer({ open, onClose }: CaseStudyDrawerProps) {
               {/* Typography & Motion Spec */}
               <div className="grid grid-cols-2 gap-2.5">
                 <div className="rounded-[18px] border border-white/75 bg-white/65 p-3">
-                  <span className="flex items-center gap-1 text-[11px] font-bold text-[#111111]">
-                    <Type className="h-3.5 w-3.5" />
+                  <span className="flex items-center gap-1 text-[11px] font-bold text-[#182820]">
+                    <Type className="h-3.5 w-3.5 text-[#C86D3B]" />
                     Tipografi
                   </span>
-                  <p className="mt-1.5 text-[15px] font-bold tracking-tight text-[#111111]">
-                    Plus Jakarta
+                  <p className="font-editorial mt-1.5 text-[16px] font-bold tracking-tight text-[#182820]">
+                    Fraunces
                   </p>
                   <p className="text-[10px] text-[#6B6B6B]">
-                    Geometric Sans • 400 / 600 / 700
+                    + Plus Jakarta Sans UI
                   </p>
                 </div>
 
                 <div className="rounded-[18px] border border-white/75 bg-white/65 p-3">
-                  <span className="flex items-center gap-1 text-[11px] font-bold text-[#111111]">
-                    <Layers className="h-3.5 w-3.5" />
+                  <span className="flex items-center gap-1 text-[11px] font-bold text-[#182820]">
+                    <Layers className="h-3.5 w-3.5 text-[#C86D3B]" />
                     Fisika Gerak
                   </span>
-                  <p className="mt-1.5 text-[13px] font-bold text-[#111111]">
+                  <p className="mt-1.5 text-[13px] font-bold text-[#182820]">
                     Spring 260/22
                   </p>
                   <p className="text-[10px] text-[#6B6B6B]">
-                    layoutId Morph &amp; 2.5D Parallax
+                    layoutId &amp; 2.5D Parallax
                   </p>
                 </div>
               </div>
 
               {/* Tech Stack */}
               <div>
-                <h3 className="mb-2 flex items-center gap-1.5 text-[12px] font-bold text-[#111111]">
-                  <Code2 className="h-3.5 w-3.5" />
+                <h3 className="mb-2 flex items-center gap-1.5 text-[12px] font-bold text-[#182820]">
+                  <Code2 className="h-3.5 w-3.5 text-[#C86D3B]" />
                   Tech Stack
                 </h3>
                 <div className="flex flex-wrap gap-1.5">
                   {TECH_STACK.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-full border border-white/75 bg-white/70 px-2.5 py-1 text-[10.5px] font-semibold text-[#222222]"
+                      className="rounded-full border border-white/75 bg-white/70 px-2.5 py-1 text-[10.5px] font-semibold text-[#182820]"
                     >
                       {tech}
                     </span>
@@ -203,15 +201,13 @@ export function CaseStudyDrawer({ open, onClose }: CaseStudyDrawerProps) {
 
             {/* Footer Author & Links */}
             <div className="space-y-2 border-t border-black/8 pt-3.5">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-[12.5px] font-bold text-[#111111]">
-                    Dirancang &amp; Dibangun oleh Arya
-                  </p>
-                  <p className="text-[10px] text-[#7A7571]">
-                    UI/UX Engineer &amp; Creative Frontend
-                  </p>
-                </div>
+              <div>
+                <p className="text-[12.5px] font-bold text-[#182820]">
+                  Dirancang &amp; Dibangun oleh Arya
+                </p>
+                <p className="text-[10px] text-[#7A7571]">
+                  UI/UX Engineer &amp; Creative Frontend
+                </p>
               </div>
 
               <div className="grid grid-cols-2 gap-2">
@@ -219,7 +215,7 @@ export function CaseStudyDrawer({ open, onClose }: CaseStudyDrawerProps) {
                   href="https://github.com/aryafr/kuliner-nusantara-ui"
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center justify-center gap-1.5 rounded-full bg-[#0D0D0D] py-2 text-[11.5px] font-semibold text-white transition-opacity hover:opacity-90"
+                  className="flex items-center justify-center gap-1.5 rounded-full bg-[#182820] py-2 text-[11.5px] font-semibold text-white transition-opacity hover:opacity-90"
                 >
                   <Code2 className="h-3.5 w-3.5" />
                   Source Code
@@ -228,7 +224,7 @@ export function CaseStudyDrawer({ open, onClose }: CaseStudyDrawerProps) {
                   href="https://github.com/aryafr"
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center justify-center gap-1.5 rounded-full border border-black/12 bg-white/80 py-2 text-[11.5px] font-semibold text-[#111111] transition-colors hover:bg-white"
+                  className="flex items-center justify-center gap-1.5 rounded-full border border-black/12 bg-white/80 py-2 text-[11.5px] font-semibold text-[#182820] transition-colors hover:bg-white"
                 >
                   <Globe className="h-3.5 w-3.5" />
                   Profil GitHub

@@ -64,7 +64,7 @@ export function HeroBowlDepth({
       ref={stageRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className="relative -mx-4 my-0 flex h-[215px] shrink-0 items-center justify-center select-none sm:h-[250px] lg:-mx-9 lg:my-0.5 lg:h-[328px]"
+      className="relative -mx-4 my-0 flex h-[196px] shrink-0 items-center justify-center select-none sm:h-[224px] lg:-mx-8 lg:my-0 lg:h-[258px]"
       style={{ perspective: 900 }}
     >
       {/* Layer 1: Soft directional ambient & contact shadow */}
@@ -74,7 +74,7 @@ export function HeroBowlDepth({
         initial={{ opacity: 0, scale: 0.85 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ type: 'spring', stiffness: 200, damping: 24 }}
-        className="pointer-events-none absolute top-[54%] left-[47%] h-[168px] w-[168px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(26,20,14,0.30)_0%,rgba(26,20,14,0.12)_48%,transparent_72%)] blur-[14px] lg:h-[242px] lg:w-[242px]"
+        className="pointer-events-none absolute top-[54%] left-[47%] h-[156px] w-[156px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(20,30,22,0.30)_0%,rgba(20,30,22,0.12)_48%,transparent_72%)] blur-[14px] lg:h-[205px] lg:w-[205px]"
       />
 
       {/* Layer 2: Oversized Hero Bowl breaking past container width */}
@@ -86,7 +86,7 @@ export function HeroBowlDepth({
           rotateY: bowlRotateY,
           transformStyle: 'preserve-3d',
         }}
-        className="relative z-20 flex h-[220px] w-[250px] items-center justify-center sm:h-[255px] sm:w-[288px] lg:h-[342px] lg:w-[386px]"
+        className="relative z-20 flex h-[200px] w-[224px] items-center justify-center sm:h-[228px] sm:w-[258px] lg:h-[268px] lg:w-[306px]"
       >
         <motion.img
           key={dish.id}

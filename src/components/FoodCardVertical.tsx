@@ -13,8 +13,8 @@ export interface FoodCardVerticalProps {
 }
 
 /**
- * 2-Column vertical frosted glass product card with a top-down circular
- * food plate overflowing above the upper edge of the glass card.
+ * Editorial 2-Column Dish Card with Fraunces Serif dish title,
+ * overflowing circular plate, and Terracotta heart micro-interaction.
  */
 export function FoodCardVertical({
   dish,
@@ -27,10 +27,10 @@ export function FoodCardVertical({
     <GlassCard
       interactive
       onClick={() => onSelect(dish)}
-      className="group relative mt-[30px] flex cursor-pointer flex-col justify-between px-3 pt-[58px] pb-2.5 lg:mt-[42px] lg:px-3.5 lg:pt-[76px] lg:pb-3.5"
+      className="group relative mt-[30px] flex cursor-pointer flex-col justify-between px-3 pt-[58px] pb-2.5 lg:mt-[38px] lg:px-3.5 lg:pt-[70px] lg:pb-3.5"
     >
       {/* Overflowing circular top-down plate */}
-      <div className="pointer-events-none absolute -top-[34px] left-1/2 z-10 h-[92px] w-[92px] -translate-x-1/2 lg:-top-[46px] lg:h-[116px] lg:w-[116px]">
+      <div className="pointer-events-none absolute -top-[34px] left-1/2 z-10 h-[92px] w-[92px] -translate-x-1/2 lg:-top-[44px] lg:h-[110px] lg:w-[110px]">
         <motion.img
           layoutId={enableLayoutMorph ? `dish-image-${dish.id}` : undefined}
           src={dish.image}
@@ -45,19 +45,19 @@ export function FoodCardVertical({
         />
       </div>
 
-      {/* Text hierarchy */}
+      {/* Editorial text hierarchy */}
       <div className="mt-1">
-        <h3 className="truncate text-[14.5px] font-bold tracking-[-0.02em] text-[#111111]">
+        <h3 className="font-editorial truncate text-[14.5px] font-bold tracking-[-0.015em] text-[#161E1A] lg:text-[15.5px]">
           {dish.name}
         </h3>
-        <p className="mt-0.5 truncate text-[10.5px] font-medium text-[#7B7570]">
+        <p className="mt-0.5 truncate text-[10px] font-medium text-[#6C6760] lg:text-[10.5px]">
           {dish.subtitle}
         </p>
       </div>
 
       {/* Price + Heart micro-interaction */}
-      <div className="mt-2 flex items-center justify-between lg:mt-3">
-        <span className="text-[12px] font-bold tracking-[-0.01em] text-[#111111]">
+      <div className="mt-2 flex items-center justify-between lg:mt-2.5">
+        <span className="text-[12px] font-extrabold tracking-[-0.01em] text-[#182820]">
           {formatRupiah(dish.price)}
         </span>
 
@@ -71,13 +71,13 @@ export function FoodCardVertical({
           animate={isFavorite ? { scale: [1, 1.35, 1] } : { scale: 1 }}
           transition={{ duration: 0.32, ease: 'easeOut' }}
           whileTap={{ scale: 0.85 }}
-          className="flex h-[26px] w-[26px] cursor-pointer items-center justify-center rounded-full border border-white/60 bg-white/50 shadow-xs transition-colors hover:bg-white/80"
+          className="flex h-[26px] w-[26px] cursor-pointer items-center justify-center rounded-full border border-white/65 bg-white/60 shadow-xs transition-colors hover:bg-white/90"
         >
           <Heart
             className={`h-[13px] w-[13px] transition-colors duration-200 ${
               isFavorite
-                ? 'fill-[#E5484D] text-[#E5484D]'
-                : 'fill-transparent text-[#242424]'
+                ? 'fill-[#C86D3B] text-[#C86D3B]'
+                : 'fill-transparent text-[#2C3630]'
             }`}
             strokeWidth={1.85}
           />

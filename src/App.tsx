@@ -62,7 +62,7 @@ export function App() {
   const [activeCategory, setActiveCategory] = useState<CategoryId>('nusantara');
   const [activeTab, setActiveTab] = useState<NavTabId>('home');
   const [selectedDish, setSelectedDish] = useState<DishItem>(
-    () => DISHES.find((d) => d.id === 'kari-telur-nusantara') ?? DISHES[0]
+    () => DISHES.find((d) => d.id === 'rendang-padang') ?? DISHES[0]
   );
   const [mobileScreen, setMobileScreen] = useState<'home' | 'detail'>('home');
 
@@ -434,7 +434,7 @@ export function App() {
               <motion.span
                 layoutId="view-mode-pill"
                 transition={{ type: 'spring', stiffness: 300, damping: 25 }}
-                className="absolute inset-0 rounded-full bg-[#0D0D0D]"
+                className="absolute inset-0 rounded-full bg-[#182820]"
               />
             )}
             <Columns2 className="relative z-10 h-3.5 w-3.5" />
@@ -459,7 +459,7 @@ export function App() {
               <motion.span
                 layoutId="view-mode-pill"
                 transition={{ type: 'spring', stiffness: 300, damping: 25 }}
-                className="absolute inset-0 rounded-full bg-[#0D0D0D]"
+                className="absolute inset-0 rounded-full bg-[#182820]"
               />
             )}
             <Smartphone className="relative z-10 h-3.5 w-3.5" />
@@ -476,24 +476,24 @@ export function App() {
           }
           aria-label={
             isNight
-              ? 'Ganti tema ke Warm Peach (Siang Hangat)'
-              : 'Ganti tema ke Sage Night (Malam Elegan)'
+              ? 'Ganti tema ke Warm Rempah (Siang Hangat)'
+              : 'Ganti tema ke Malam Pandan (Malam Elegan)'
           }
-          className={`flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-semibold shadow-[0_10px_28px_-12px_rgba(30,24,18,0.22)] backdrop-blur-xl transition-colors lg:px-3.5 lg:py-2 lg:text-[11.5px] ${
+          className={`flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-semibold shadow-[0_10px_28px_-12px_rgba(24,40,32,0.22)] backdrop-blur-xl transition-colors lg:px-3.5 lg:py-2 lg:text-[11.5px] ${
             isNight
               ? 'border-white/20 bg-white/12 text-[#E8EEE4] hover:bg-white/20'
-              : 'border-white/55 bg-white/42 text-[#222222] hover:bg-white/70'
+              : 'border-white/55 bg-white/48 text-[#182820] hover:bg-white/75'
           }`}
         >
           {isNight ? (
             <>
-              <Moon className="h-3.5 w-3.5 text-[#D4DEC8]" />
-              <span>Sage Night</span>
+              <Moon className="h-3.5 w-3.5 text-[#D99B52]" />
+              <span>Malam Pandan</span>
             </>
           ) : (
             <>
-              <Sun className="h-3.5 w-3.5 text-[#C48236]" />
-              <span>Warm Peach</span>
+              <Sun className="h-3.5 w-3.5 text-[#C86D3B]" />
+              <span>Warm Rempah</span>
             </>
           )}
         </motion.button>

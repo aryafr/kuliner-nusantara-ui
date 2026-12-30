@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { motion, useAnimationControls } from 'framer-motion';
-import { ShoppingCart } from 'lucide-react';
+import { ShoppingBag } from 'lucide-react';
 
 export interface FloatingCartBadgeProps {
   count: number;
@@ -9,8 +9,8 @@ export interface FloatingCartBadgeProps {
 }
 
 /**
- * Custom asymmetrical matte-black cart button protruding from the top-right
- * corner of the Home phone shell, matching the reference silhouette.
+ * Refined in-frame circular Deep Pandan cart button tucked neatly
+ * inside the top header with a Terracotta live item count badge.
  */
 export function FloatingCartBadge({
   count,
@@ -35,14 +35,11 @@ export function FloatingCartBadge({
       onClick={onClick}
       animate={controls}
       whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.93 }}
-      aria-label={`Open shopping cart (${count} items)`}
-      className="group absolute -top-[8px] -right-[4px] z-30 flex h-[48px] w-[42px] cursor-pointer items-center justify-center bg-[#0D0D0D] text-white shadow-[0_14px_26px_-6px_rgba(13,13,13,0.48)] transition-shadow hover:shadow-[0_18px_32px_-6px_rgba(13,13,13,0.6)] lg:-top-[14px] lg:-right-[10px] lg:h-[54px] lg:w-[46px]"
-      style={{
-        borderRadius: '14px 14px 26px 14px',
-      }}
+      whileTap={{ scale: 0.92 }}
+      aria-label={`Buka keranjang (${count} item)`}
+      className="relative flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#182820] text-white shadow-[0_8px_18px_-4px_rgba(24,40,32,0.45)] ring-2 ring-white/60 transition-shadow hover:shadow-[0_10px_22px_-4px_rgba(24,40,32,0.6)]"
     >
-      <ShoppingCart className="h-[19px] w-[19px] stroke-[1.8]" />
+      <ShoppingBag className="h-[16px] w-[16px] stroke-[1.85]" />
 
       {count > 0 && (
         <motion.span
@@ -50,7 +47,7 @@ export function FloatingCartBadge({
           initial={{ scale: 0.4, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ type: 'spring', stiffness: 420, damping: 18 }}
-          className="absolute -top-1.5 -left-1.5 flex h-[20px] min-w-[20px] items-center justify-center rounded-full bg-white px-1 text-[10px] font-bold text-[#0D0D0D] shadow-md ring-2 ring-[#0D0D0D]"
+          className="absolute -top-1 -right-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#C86D3B] px-1 text-[9.5px] font-bold text-white shadow-sm ring-2 ring-white"
         >
           {count}
         </motion.span>

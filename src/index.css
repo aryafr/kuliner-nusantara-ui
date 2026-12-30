@@ -1,12 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", "Poppins", -apple-system, BlinkMacSystemFont, sans-serif;
-  --color-obsidian: #0D0D0D;
-  --color-peach-warm: #F5D8C8;
-  --color-cream-soft: #F3EFEA;
-  --color-sage-muted: #D4DEC8;
-  --color-muted-text: #6B6B6B;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --color-pandan: #182820;
+  --color-terracotta: #C86D3B;
+  --color-turmeric: #D99B52;
+  --color-cream-soft: #F4EFE7;
+  --color-sage-muted: #D1DFCE;
+  --color-muted-text: #68635C;
 }
 
 @layer base {
@@ -17,7 +19,7 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    color: #111111;
+    color: #161E1A;
     overflow-x: hidden;
   }
 
@@ -34,113 +36,123 @@
   }
 }
 
-/* Dreamy Gaussian-blurred mesh gradient backdrop — Warm Peach (Default Day) */
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+/* Warm Rempah ambient mesh backdrop (Day) — Terracotta sand, turmeric cream & pandan mist */
 .mesh-backdrop {
-  background-color: #EAE4DD;
+  background-color: #EAE4D9;
   background-image:
-    radial-gradient(ellipse 65% 55% at 16% 18%, rgba(217, 173, 155, 0.85) 0%, rgba(245, 216, 200, 0.45) 48%, transparent 78%),
-    radial-gradient(ellipse 60% 55% at 22% 84%, rgba(246, 220, 189, 0.92) 0%, rgba(243, 239, 234, 0.5) 52%, transparent 80%),
-    radial-gradient(ellipse 65% 60% at 88% 82%, rgba(196, 212, 175, 0.88) 0%, rgba(212, 222, 200, 0.45) 52%, transparent 82%),
-    radial-gradient(ellipse 55% 50% at 78% 18%, rgba(206, 203, 198, 0.72) 0%, transparent 72%),
-    radial-gradient(ellipse 45% 45% at 50% 48%, rgba(243, 239, 234, 0.65) 0%, transparent 75%);
+    radial-gradient(ellipse 65% 55% at 14% 16%, rgba(214, 152, 118, 0.72) 0%, rgba(242, 212, 190, 0.42) 48%, transparent 78%),
+    radial-gradient(ellipse 60% 55% at 22% 86%, rgba(240, 214, 174, 0.85) 0%, rgba(244, 239, 231, 0.48) 52%, transparent 80%),
+    radial-gradient(ellipse 68% 60% at 88% 82%, rgba(164, 196, 168, 0.82) 0%, rgba(209, 223, 206, 0.45) 52%, transparent 82%),
+    radial-gradient(ellipse 55% 50% at 80% 16%, rgba(196, 204, 196, 0.68) 0%, transparent 72%),
+    radial-gradient(ellipse 45% 45% at 50% 48%, rgba(246, 241, 233, 0.65) 0%, transparent 75%);
   transition: background-color 0.5s ease;
 }
 
-/* Sage Night ambient mesh backdrop — Moody Editorial Showcase */
+/* Malam Pandan ambient mesh backdrop (Night) — Deep emerald-obsidian & ember terracotta */
 .mesh-backdrop-night {
-  background-color: #141917;
+  background-color: #111915;
   background-image:
-    radial-gradient(ellipse 62% 54% at 16% 16%, rgba(120, 74, 56, 0.52) 0%, rgba(82, 54, 44, 0.22) 50%, transparent 78%),
-    radial-gradient(ellipse 58% 55% at 20% 86%, rgba(68, 92, 74, 0.54) 0%, rgba(44, 60, 48, 0.24) 52%, transparent 80%),
-    radial-gradient(ellipse 65% 60% at 86% 80%, rgba(88, 114, 86, 0.58) 0%, rgba(56, 74, 58, 0.26) 52%, transparent 82%),
-    radial-gradient(ellipse 55% 50% at 82% 16%, rgba(58, 66, 72, 0.58) 0%, transparent 72%),
-    radial-gradient(ellipse 48% 48% at 50% 50%, rgba(34, 42, 38, 0.65) 0%, transparent 76%);
+    radial-gradient(ellipse 62% 54% at 15% 16%, rgba(146, 78, 48, 0.48) 0%, rgba(88, 52, 36, 0.22) 50%, transparent 78%),
+    radial-gradient(ellipse 58% 55% at 20% 86%, rgba(44, 88, 66, 0.56) 0%, rgba(28, 56, 44, 0.24) 52%, transparent 80%),
+    radial-gradient(ellipse 65% 60% at 86% 80%, rgba(62, 112, 82, 0.54) 0%, rgba(36, 66, 50, 0.26) 52%, transparent 82%),
+    radial-gradient(ellipse 55% 50% at 82% 16%, rgba(46, 62, 58, 0.58) 0%, transparent 72%),
+    radial-gradient(ellipse 48% 48% at 50% 50%, rgba(24, 36, 30, 0.65) 0%, transparent 76%);
   transition: background-color 0.5s ease;
 }
 
-.mesh-backdrop-night .phone-glass-home {
-  background: linear-gradient(
-    172deg,
-    rgba(255, 243, 236, 0.9) 0%,
-    rgba(250, 243, 237, 0.86) 50%,
-    rgba(249, 244, 235, 0.9) 100%
-  );
-  border-color: rgba(255, 255, 255, 0.45);
-  box-shadow:
-    0 38px 90px -18px rgba(0, 0, 0, 0.62),
-    0 14px 32px -12px rgba(0, 0, 0, 0.36),
-    inset 0 1px 0 rgba(255, 255, 255, 0.82);
-}
-
-.mesh-backdrop-night .phone-glass-detail {
-  background: linear-gradient(
-    172deg,
-    rgba(238, 242, 235, 0.9) 0%,
-    rgba(243, 242, 238, 0.86) 50%,
-    rgba(245, 239, 232, 0.9) 100%
-  );
-  border-color: rgba(255, 255, 255, 0.45);
-  box-shadow:
-    0 38px 90px -18px rgba(0, 0, 0, 0.62),
-    0 14px 32px -12px rgba(0, 0, 0, 0.36),
-    inset 0 1px 0 rgba(255, 255, 255, 0.82);
+/* Subtle Batik Kawung geometric heritage texture (ultra-faint SVG pattern) */
+.kawung-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='44' height='44' viewBox='0 0 44 44' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23182820' stroke-opacity='0.045' stroke-width='1'%3E%3Cellipse cx='22' cy='11' rx='5.5' ry='9.5'/%3E%3Cellipse cx='22' cy='33' rx='5.5' ry='9.5'/%3E%3Cellipse cx='11' cy='22' rx='9.5' ry='5.5'/%3E%3Cellipse cx='33' cy='22' rx='9.5' ry='5.5'/%3E%3Ccircle cx='22' cy='22' r='2' fill='%23C86D3B' fill-opacity='0.08' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 44px 44px;
 }
 
 /* Mobile phone shell translucent frosted glass */
 .phone-glass-home {
   background: linear-gradient(
     172deg,
-    rgba(255, 239, 232, 0.62) 0%,
-    rgba(251, 241, 233, 0.52) 48%,
-    rgba(252, 244, 232, 0.58) 100%
+    rgba(255, 247, 238, 0.68) 0%,
+    rgba(250, 244, 236, 0.56) 48%,
+    rgba(244, 246, 239, 0.62) 100%
   );
   backdrop-filter: blur(28px) saturate(135%);
   -webkit-backdrop-filter: blur(28px) saturate(135%);
-  border: 1px solid rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.62);
   box-shadow:
-    0 32px 72px -18px rgba(72, 54, 42, 0.16),
-    0 12px 28px -12px rgba(72, 54, 42, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    0 32px 72px -18px rgba(34, 48, 38, 0.16),
+    0 12px 28px -12px rgba(34, 48, 38, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
 }
 
 .phone-glass-detail {
   background: linear-gradient(
     172deg,
-    rgba(235, 237, 231, 0.58) 0%,
-    rgba(241, 239, 235, 0.52) 50%,
-    rgba(244, 236, 227, 0.58) 100%
+    rgba(236, 242, 235, 0.66) 0%,
+    rgba(245, 243, 238, 0.56) 50%,
+    rgba(249, 242, 233, 0.64) 100%
   );
   backdrop-filter: blur(28px) saturate(130%);
   -webkit-backdrop-filter: blur(28px) saturate(130%);
-  border: 1px solid rgba(255, 255, 255, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.6);
   box-shadow:
-    0 32px 72px -18px rgba(58, 54, 46, 0.16),
-    0 12px 28px -12px rgba(58, 54, 46, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    0 32px 72px -18px rgba(28, 42, 34, 0.16),
+    0 12px 28px -12px rgba(28, 42, 34, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+.mesh-backdrop-night .phone-glass-home {
+  background: linear-gradient(
+    172deg,
+    rgba(253, 247, 239, 0.92) 0%,
+    rgba(249, 245, 238, 0.88) 50%,
+    rgba(244, 247, 241, 0.92) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.48);
+  box-shadow:
+    0 38px 90px -18px rgba(0, 0, 0, 0.66),
+    0 14px 32px -12px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.mesh-backdrop-night .phone-glass-detail {
+  background: linear-gradient(
+    172deg,
+    rgba(238, 244, 237, 0.92) 0%,
+    rgba(245, 244, 239, 0.88) 50%,
+    rgba(248, 242, 234, 0.92) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.48);
+  box-shadow:
+    0 38px 90px -18px rgba(0, 0, 0, 0.66),
+    0 14px 32px -12px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 /* Inner frosted glass card */
 .frosted-card {
-  background: rgba(255, 255, 255, 0.46);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.52);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.62);
   box-shadow:
-    0 14px 32px -12px rgba(80, 62, 48, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    0 14px 32px -12px rgba(28, 42, 34, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.78);
 }
 
 /* Realistic directional drop shadows for 2.5D pop-out plates & floating leaves */
 .plate-shadow {
-  filter: drop-shadow(0px 14px 18px rgba(24, 18, 12, 0.24))
-    drop-shadow(0px 4px 6px rgba(24, 18, 12, 0.14));
+  filter: drop-shadow(0px 14px 18px rgba(20, 26, 20, 0.24))
+    drop-shadow(0px 4px 6px rgba(20, 26, 20, 0.14));
 }
 
 .hero-bowl-shadow {
-  filter: drop-shadow(-8px 26px 26px rgba(22, 18, 14, 0.28))
-    drop-shadow(0px 8px 12px rgba(22, 18, 14, 0.16));
+  filter: drop-shadow(-8px 24px 24px rgba(18, 24, 18, 0.28))
+    drop-shadow(0px 8px 12px rgba(18, 24, 18, 0.16));
 }
 
 .leaf-shadow {
-  filter: drop-shadow(-4px 12px 10px rgba(22, 26, 18, 0.26));
+  filter: drop-shadow(-4px 12px 10px rgba(18, 26, 18, 0.26));
 }

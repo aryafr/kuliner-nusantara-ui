@@ -16,6 +16,7 @@ import {
 import { ADDONS, DRINK_ADDONS, SNACK_ADDONS, formatRupiah } from '../data/menu';
 import type { AddonItem, DishItem, SpiceLevel } from '../types/food';
 import { AddToCartPill } from './AddToCartPill';
+import { FlavorProfileBars, NusantaraOriginBadge } from './FlavorIdentity';
 import { HeroBowlDepth } from './HeroBowlDepth';
 
 export interface ProductDetailScreenProps {
@@ -97,18 +98,30 @@ export function ProductDetailScreen({
   const totalPrice = (dish.price + addonsUnitPrice) * quantity;
 
   return (
-    <div className="phone-glass-detail relative flex h-full min-h-0 w-full max-w-[390px] flex-col justify-between overflow-visible rounded-[32px] px-5 pt-4 pb-4 lg:h-auto lg:min-h-[748px] lg:w-[356px] lg:max-w-[356px] lg:rounded-[38px] lg:px-6 lg:pt-7 lg:pb-6">
-      {/* Header: Back Chevron & Interactive Vertical 3-dots Menu */}
-      <header className="relative z-40 flex items-center justify-between">
+    <div className="phone-glass-detail relative flex h-full min-h-0 w-full max-w-[390px] flex-col justify-between overflow-visible rounded-[32px] px-5 pt-4 pb-4 lg:h-auto lg:min-h-[756px] lg:w-[356px] lg:max-w-[356px] lg:rounded-[38px] lg:px-5.5 lg:pt-6 lg:pb-5">
+      {/* Subtle Batik Kawung heritage corner pattern */}
+      <div
+        aria-hidden="true"
+        className="kawung-pattern pointer-events-none absolute inset-0 rounded-[32px] opacity-80 lg:rounded-[38px]"
+        style={{
+          maskImage: 'radial-gradient(circle at 18% 82%, black 0%, transparent 56%)',
+          WebkitMaskImage: 'radial-gradient(circle at 18% 82%, black 0%, transparent 56%)',
+        }}
+      />
+
+      {/* Header: Back Chevron + Signature Archipelago Origin Badge + 3-dots */}
+      <header className="relative z-40 flex items-center justify-between gap-2">
         <motion.button
           type="button"
           onClick={onBack}
           whileTap={{ scale: 0.88 }}
           aria-label="Kembali ke menu"
-          className="-ml-1.5 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-[#151515] transition-colors hover:bg-white/40"
+          className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/65 bg-white/48 text-[#182820] backdrop-blur-md transition-colors hover:bg-white/80"
         >
-          <ChevronLeft className="h-[22px] w-[22px]" strokeWidth={1.8} />
+          <ChevronLeft className="h-[20px] w-[20px]" strokeWidth={1.9} />
         </motion.button>
+
+        <NusantaraOriginBadge regionKey={dish.regionKey} region={dish.region} />
 
         <div className="relative">
           <motion.button
@@ -117,9 +130,9 @@ export function ProductDetailScreen({
             whileTap={{ scale: 0.88 }}
             aria-label="Opsi menu"
             aria-expanded={menuOpen}
-            className="-mr-1.5 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-[#151515] transition-colors hover:bg-white/40"
+            className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/65 bg-white/48 text-[#182820] backdrop-blur-md transition-colors hover:bg-white/80"
           >
-            <MoreVertical className="h-[19px] w-[19px]" strokeWidth={1.8} />
+            <MoreVertical className="h-[18px] w-[18px]" strokeWidth={1.9} />
           </motion.button>
 
           <AnimatePresence>
@@ -137,10 +150,10 @@ export function ProductDetailScreen({
                     setShowNutrition((v) => !v);
                     setMenuOpen(false);
                   }}
-                  className="flex w-full cursor-pointer items-center gap-2.5 rounded-[14px] px-3 py-2 text-left text-[11.5px] font-semibold text-[#1A1A1A] hover:bg-black/5"
+                  className="flex w-full cursor-pointer items-center gap-2.5 rounded-[14px] px-3 py-2 text-left text-[11.5px] font-semibold text-[#182820] hover:bg-black/5"
                 >
                   <Info className="h-3.5 w-3.5" />
-                  {showNutrition ? 'Sembunyikan Info Gizi' : 'Info Gizi & Daerah'}
+                  {showNutrition ? 'Sembunyikan Info Gizi' : 'Info Gizi & Halal'}
                 </button>
                 <button
                   type="button"
@@ -148,7 +161,7 @@ export function ProductDetailScreen({
                     onShareDish?.(dish);
                     setMenuOpen(false);
                   }}
-                  className="flex w-full cursor-pointer items-center gap-2.5 rounded-[14px] px-3 py-2 text-left text-[11.5px] font-semibold text-[#1A1A1A] hover:bg-black/5"
+                  className="flex w-full cursor-pointer items-center gap-2.5 rounded-[14px] px-3 py-2 text-left text-[11.5px] font-semibold text-[#182820] hover:bg-black/5"
                 >
                   <Share2 className="h-3.5 w-3.5" />
                   Bagikan Menu
@@ -159,11 +172,11 @@ export function ProductDetailScreen({
                     onToggleFavorite(dish.id);
                     setMenuOpen(false);
                   }}
-                  className="flex w-full cursor-pointer items-center gap-2.5 rounded-[14px] px-3 py-2 text-left text-[11.5px] font-semibold text-[#1A1A1A] hover:bg-black/5"
+                  className="flex w-full cursor-pointer items-center gap-2.5 rounded-[14px] px-3 py-2 text-left text-[11.5px] font-semibold text-[#182820] hover:bg-black/5"
                 >
                   <Heart
                     className={`h-3.5 w-3.5 ${
-                      isFavorite ? 'fill-[#E5484D] text-[#E5484D]' : ''
+                      isFavorite ? 'fill-[#C86D3B] text-[#C86D3B]' : ''
                     }`}
                   />
                   {isFavorite ? 'Hapus Favorit' : 'Simpan Favorit'}
@@ -174,24 +187,24 @@ export function ProductDetailScreen({
         </div>
       </header>
 
-      {/* Oversized Hero Bowl with 2.5D Depth + Toggleable 3D Viewer */}
+      {/* Pure 2.5D Hero Bowl with Antigravity Parallax Leaves */}
       <HeroBowlDepth dish={dish} enableLayoutMorph={enableLayoutMorph} />
 
-      {/* Product Title, Prep Time, Description, Spice Level & Phase 2 Add-On Sambal/Topping */}
+      {/* Product Editorial Title, Description, Flavor DNA Bars & Customizers */}
       <motion.section
         key={dish.id}
-        initial={{ opacity: 0, y: 12 }}
+        initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ type: 'spring', stiffness: 260, damping: 24, delay: 0.05 }}
-        className="relative z-20 mt-1"
+        transition={{ type: 'spring', stiffness: 260, damping: 24, delay: 0.04 }}
+        className="relative z-20"
       >
         <div className="flex items-center justify-between gap-2">
-          <h2 className="text-[21px] font-bold tracking-[-0.025em] text-[#111111]">
+          <h2 className="font-editorial text-[22px] leading-tight font-bold tracking-[-0.02em] text-[#161E1A] lg:text-[23px]">
             {dish.name}
           </h2>
 
-          <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#222222]">
-            <Clock className="h-[13.5px] w-[13.5px]" strokeWidth={1.9} />
+          <div className="flex items-center gap-1 rounded-full border border-white/65 bg-white/50 px-2.5 py-0.5 text-[10.5px] font-bold text-[#182820]">
+            <Clock className="h-3 w-3 text-[#C86D3B]" strokeWidth={2} />
             <span>{dish.prepTime}</span>
           </div>
         </div>
@@ -204,33 +217,33 @@ export function ProductDetailScreen({
               exit={{ opacity: 0, height: 0 }}
               className="overflow-hidden"
             >
-              <div className="mt-2 flex flex-wrap gap-1.5">
-                <span className="rounded-full border border-white/65 bg-white/55 px-2.5 py-0.5 text-[10px] font-semibold text-[#222222]">
-                  Asal: {dish.region}
-                </span>
-                <span className="rounded-full border border-white/65 bg-white/55 px-2.5 py-0.5 text-[10px] font-semibold text-[#222222]">
+              <div className="mt-1.5 flex flex-wrap gap-1.5">
+                <span className="rounded-full border border-white/65 bg-white/55 px-2.5 py-0.5 text-[10px] font-semibold text-[#182820]">
                   {dish.calories}
                 </span>
-                <span className="rounded-full bg-[#0D0D0D]/8 px-2.5 py-0.5 text-[10px] font-semibold text-[#222222]">
-                  100% Halal
+                <span className="rounded-full bg-[#182820]/10 px-2.5 py-0.5 text-[10px] font-semibold text-[#182820]">
+                  100% Halal &amp; Segar
                 </span>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
 
-        <p className="mt-1.5 line-clamp-3 text-[11px] leading-[1.52] font-medium text-[#4F4B47] lg:mt-2 lg:line-clamp-none lg:text-[11.2px] lg:leading-[1.56]">
+        <p className="mt-1.5 line-clamp-2 text-[11px] leading-[1.52] font-medium text-[#524E48] lg:line-clamp-3 lg:text-[11.2px]">
           {dish.description}
         </p>
 
+        {/* Original Signature Feature: Animated Flavor DNA Bars */}
+        <FlavorProfileBars dish={dish} />
+
         {/* Compact Spice / Sweetness Level + Quantity Stepper */}
-        <div className="mt-3 flex items-center justify-between gap-2">
+        <div className="mt-2.5 flex items-center justify-between gap-2">
           <div
             role="radiogroup"
             aria-label={isSweetItem ? 'Pilih tingkat manis' : 'Pilih level pedas'}
-            className="flex items-center gap-1 rounded-full border border-white/60 bg-white/42 p-0.5 backdrop-blur-md"
+            className="flex items-center gap-1 rounded-full border border-white/65 bg-white/46 p-0.5 backdrop-blur-md"
           >
-            {!isSweetItem && <Flame className="ml-1.5 h-3 w-3 text-[#E5484D]" />}
+            {!isSweetItem && <Flame className="ml-1.5 h-3 w-3 text-[#C86D3B]" />}
             {activeFlavorLevels.map((lvl) => {
               const active = spiceLevel === lvl.id;
               return (
@@ -242,8 +255,8 @@ export function ProductDetailScreen({
                   onClick={() => setSpiceLevel(lvl.id)}
                   className={`cursor-pointer rounded-full px-2 py-1 text-[10px] font-semibold transition-colors ${
                     active
-                      ? 'bg-[#0D0D0D] text-white shadow-xs'
-                      : 'text-[#4B4744] hover:text-black'
+                      ? 'bg-[#182820] text-white shadow-xs'
+                      : 'text-[#4B4744] hover:text-[#182820]'
                   }`}
                 >
                   {lvl.label}
@@ -252,45 +265,45 @@ export function ProductDetailScreen({
             })}
           </div>
 
-          <div className="flex items-center gap-1.5 rounded-full border border-white/60 bg-white/45 px-1.5 py-0.5 backdrop-blur-md">
+          <div className="flex items-center gap-1.5 rounded-full border border-white/65 bg-white/50 px-1.5 py-0.5 backdrop-blur-md">
             <button
               type="button"
               onClick={() => setQuantity((q) => Math.max(1, q - 1))}
               aria-label="Kurangi porsi"
-              className="flex h-5 w-5 cursor-pointer items-center justify-center rounded-full text-[#111111] hover:bg-black/8"
+              className="flex h-5 w-5 cursor-pointer items-center justify-center rounded-full text-[#182820] hover:bg-black/8"
             >
               <Minus className="h-3 w-3" />
             </button>
-            <span className="min-w-[16px] text-center text-[11.5px] font-bold text-[#111111]">
+            <span className="min-w-[16px] text-center text-[11.5px] font-bold text-[#182820]">
               {quantity}
             </span>
             <button
               type="button"
               onClick={() => setQuantity((q) => Math.min(9, q + 1))}
               aria-label="Tambah porsi"
-              className="flex h-5 w-5 cursor-pointer items-center justify-center rounded-full bg-[#0D0D0D] text-white"
+              className="flex h-5 w-5 cursor-pointer items-center justify-center rounded-full bg-[#182820] text-white"
             >
               <Plus className="h-3 w-3" />
             </button>
           </div>
         </div>
 
-        {/* Phase 2: Expandable Add-On Sambal & Topping Selector */}
-        <div className="mt-2.5">
+        {/* Expandable Add-On Selector */}
+        <div className="mt-2">
           <button
             type="button"
             onClick={() => setAddonsExpanded((v) => !v)}
-            className="flex w-full cursor-pointer items-center justify-between rounded-[14px] border border-white/60 bg-white/42 px-3 py-1.5 text-[10.5px] font-semibold text-[#1A1A1A] transition-colors hover:bg-white/65"
+            className="flex w-full cursor-pointer items-center justify-between rounded-[14px] border border-white/65 bg-white/46 px-3 py-1.5 text-[10.5px] font-semibold text-[#182820] transition-colors hover:bg-white/75"
           >
             <span className="flex items-center gap-1.5">
-              <Sparkles className="h-3 w-3 text-[#C48236]" />
+              <Sparkles className="h-3 w-3 text-[#C86D3B]" />
               {isSnackItem
                 ? 'Topping Kue & Gula'
                 : isDrinkItem
                   ? 'Topping Minuman & Es'
                   : 'Sambal & Topping Ekstra'}
               {selectedAddons.length > 0 && (
-                <span className="rounded-full bg-[#0D0D0D] px-1.5 py-0.2 text-[9.5px] text-white">
+                <span className="rounded-full bg-[#C86D3B] px-1.5 py-0.2 text-[9.5px] text-white">
                   +{selectedAddons.length}
                 </span>
               )}
@@ -320,8 +333,8 @@ export function ProductDetailScreen({
                         onClick={() => toggleAddon(addon.id)}
                         className={`flex cursor-pointer items-center justify-between rounded-[12px] border px-2.5 py-1.5 text-left text-[10px] transition-all ${
                           active
-                            ? 'border-[#0D0D0D] bg-[#0D0D0D] text-white'
-                            : 'border-white/65 bg-white/52 text-[#222222] hover:bg-white/80'
+                            ? 'border-[#182820] bg-[#182820] text-white'
+                            : 'border-white/65 bg-white/55 text-[#222222] hover:bg-white/85'
                         }`}
                       >
                         <span className="truncate font-semibold">{addon.name}</span>
@@ -338,42 +351,32 @@ export function ProductDetailScreen({
         </div>
       </motion.section>
 
-      {/* Footer Bar: Total Harga, Frosted Heart Toggle & Protruding Black Add to Cart Pill */}
-      <footer className="relative z-30 mt-3 flex shrink-0 items-end justify-between gap-2 lg:mt-4">
-        <div className="flex flex-col">
-          <span className="text-[10.5px] font-medium text-[#4B4744]">
-            Total Harga
-          </span>
-          <span className="mt-0.5 text-[16.5px] font-bold tracking-[-0.015em] text-[#111111]">
-            {formatRupiah(totalPrice)}
-          </span>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <motion.button
-            type="button"
-            aria-label={isFavorite ? 'Hapus dari favorit' : 'Simpan ke favorit'}
-            onClick={() => onToggleFavorite(dish.id)}
-            animate={isFavorite ? { scale: [1, 1.35, 1] } : { scale: 1 }}
-            transition={{ duration: 0.32, ease: 'easeOut' }}
-            whileTap={{ scale: 0.86 }}
-            className="flex h-[44px] w-[44px] cursor-pointer items-center justify-center rounded-full border border-white/60 bg-white/40 shadow-[0_8px_20px_-8px_rgba(0,0,0,0.12)] backdrop-blur-md transition-colors hover:bg-white/70"
-          >
-            <Heart
-              className={`h-[18px] w-[18px] transition-colors duration-200 ${
-                isFavorite
-                  ? 'fill-[#E5484D] text-[#E5484D]'
-                  : 'fill-transparent text-[#181818]'
-              }`}
-              strokeWidth={1.85}
-            />
-          </motion.button>
-
-          <AddToCartPill
-            onAdd={() => onAddToCart(dish, quantity, spiceLevel, selectedAddons)}
-            justAdded={justAdded}
+      {/* In-Frame Ergonomic Footer Action Bar: Heart + Full-Width Deep Pandan CTA */}
+      <footer className="relative z-30 mt-3 flex shrink-0 items-center gap-2.5 lg:mt-4">
+        <motion.button
+          type="button"
+          aria-label={isFavorite ? 'Hapus dari favorit' : 'Simpan ke favorit'}
+          onClick={() => onToggleFavorite(dish.id)}
+          animate={isFavorite ? { scale: [1, 1.35, 1] } : { scale: 1 }}
+          transition={{ duration: 0.32, ease: 'easeOut' }}
+          whileTap={{ scale: 0.86 }}
+          className="flex h-[48px] w-[48px] shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/70 bg-white/55 shadow-[0_8px_20px_-8px_rgba(24,40,32,0.14)] backdrop-blur-md transition-colors hover:bg-white/85 lg:h-[50px] lg:w-[50px]"
+        >
+          <Heart
+            className={`h-[18px] w-[18px] transition-colors duration-200 ${
+              isFavorite
+                ? 'fill-[#C86D3B] text-[#C86D3B]'
+                : 'fill-transparent text-[#182820]'
+            }`}
+            strokeWidth={1.85}
           />
-        </div>
+        </motion.button>
+
+        <AddToCartPill
+          onAdd={() => onAddToCart(dish, quantity, spiceLevel, selectedAddons)}
+          priceLabel={formatRupiah(totalPrice)}
+          justAdded={justAdded}
+        />
       </footer>
     </div>
   );
