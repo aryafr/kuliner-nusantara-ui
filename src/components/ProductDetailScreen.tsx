@@ -13,7 +13,7 @@ import {
   Share2,
   Sparkles,
 } from 'lucide-react';
-import { ADDONS, formatRupiah } from '../data/menu';
+import { ADDONS, SWEET_ADDONS, formatRupiah } from '../data/menu';
 import type { AddonItem, DishItem, SpiceLevel } from '../types/food';
 import { AddToCartPill } from './AddToCartPill';
 import { HeroBowlDepth } from './HeroBowlDepth';
@@ -39,6 +39,12 @@ const SPICE_LEVELS: { id: SpiceLevel; label: string }[] = [
   { id: 'original', label: 'Original' },
   { id: 'sedang', label: 'Sedang' },
   { id: 'pedas', label: 'Pedas' },
+];
+
+const SWEET_LEVELS: { id: SpiceLevel; label: string }[] = [
+  { id: 'original', label: 'Less Sugar' },
+  { id: 'sedang', label: 'Normal' },
+  { id: 'pedas', label: 'Ekstra Aren' },
 ];
 
 export function ProductDetailScreen({
@@ -74,7 +80,13 @@ export function ProductDetailScreen({
     );
   }
 
-  const selectedAddons = ADDONS.filter((a) => selectedAddonIds.includes(a.id));
+  const isSweetItem = dish.category === 'jajanan' || dish.category === 'minuman';
+  const activeAddonsCatalog = isSweetItem ? SWEET_ADDONS : ADDONS;
+  const activeFlavorLevels = isSweetItem ? SWEET_LEVELS : SPICE_LEVELS;
+
+  const selectedAddons = activeAddonsCatalog.filter((a) =>
+    selectedAddonIds.includes(a.id)
+  );
   const addonsUnitPrice = selectedAddons.reduce((sum, a) => sum + a.price, 0);
   const totalPrice = (dish.price + addonsUnitPrice) * quantity;
 
@@ -205,15 +217,15 @@ export function ProductDetailScreen({
           {dish.description}
         </p>
 
-        {/* Compact Spice Level + Quantity Stepper */}
+        {/* Compact Spice / Sweetness Level + Quantity Stepper */}
         <div className="mt-3 flex items-center justify-between gap-2">
           <div
             role="radiogroup"
-            aria-label="Pilih level pedas"
+            aria-label={isSweetItem ? 'Pilih tingkat manis' : 'Pilih level pedas'}
             className="flex items-center gap-1 rounded-full border border-white/60 bg-white/42 p-0.5 backdrop-blur-md"
           >
-            <Flame className="ml-1.5 h-3 w-3 text-[#E5484D]" />
-            {SPICE_LEVELS.map((lvl) => {
+            {!isSweetItem && <Flame className="ml-1.5 h-3 w-3 text-[#E5484D]" />}
+            {activeFlavorLevels.map((lvl) => {
               const active = spiceLevel === lvl.id;
               return (
                 <button
@@ -266,7 +278,7 @@ export function ProductDetailScreen({
           >
             <span className="flex items-center gap-1.5">
               <Sparkles className="h-3 w-3 text-[#C48236]" />
-              Sambal &amp; Topping Ekstra
+              {isSweetItem ? 'Topping & Gula Ekstra' : 'Sambal & Topping Ekstra'}
               {selectedAddons.length > 0 && (
                 <span className="rounded-full bg-[#0D0D0D] px-1.5 py-0.2 text-[9.5px] text-white">
                   +{selectedAddons.length}
@@ -289,7 +301,7 @@ export function ProductDetailScreen({
                 className="overflow-hidden"
               >
                 <div className="mt-2 grid grid-cols-2 gap-1.5">
-                  {ADDONS.map((addon) => {
+                  {activeAddonsCatalog.map((addon) => {
                     const active = selectedAddonIds.includes(addon.id);
                     return (
                       <button

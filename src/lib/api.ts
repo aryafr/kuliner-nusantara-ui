@@ -206,13 +206,29 @@ function buildAiChefReply(userText: string): {
   const wantsManado =
     lower.includes('manado') || lower.includes('sulawesi') || lower.includes('rica');
 
+  const wantsDrink =
+    lower.includes('minum') ||
+    lower.includes('kopi') ||
+    lower.includes('wedang') ||
+    lower.includes('jahe') ||
+    lower.includes('hangat');
+  const wantsDessert =
+    lower.includes('jajan') ||
+    lower.includes('manis') ||
+    lower.includes('klepon') ||
+    lower.includes('cendol') ||
+    lower.includes('dawet') ||
+    lower.includes('dessert');
+
   let candidates = [...DISHES];
   if (noPeanut) candidates = candidates.filter((d) => !d.hasPeanut);
   if (maxBudget !== null) {
     const within = candidates.filter((d) => d.price <= maxBudget!);
     if (within.length > 0) candidates = within;
   }
-  if (wantsBali) candidates = candidates.filter((d) => d.regionKey === 'bali');
+  if (wantsDrink) candidates = candidates.filter((d) => d.category === 'minuman');
+  else if (wantsDessert) candidates = candidates.filter((d) => d.category === 'jajanan');
+  else if (wantsBali) candidates = candidates.filter((d) => d.regionKey === 'bali');
   else if (wantsLombok) candidates = candidates.filter((d) => d.regionKey === 'lombok');
   else if (wantsPadang) candidates = candidates.filter((d) => d.regionKey === 'padang');
   else if (wantsManado) candidates = candidates.filter((d) => d.regionKey === 'sulawesi');
