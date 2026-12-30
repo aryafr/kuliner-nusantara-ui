@@ -36,12 +36,13 @@ function CategoryIcon({ id }: { id: CategoryId }) {
     case 'jajanan':
       return (
         <svg viewBox="0 0 28 28" fill="none" className="h-[23px] w-[23px]" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M7.5 14.5H20.5C20.2 18 17.5 20 14 20C10.5 20 7.8 18 7.5 14.5Z" />
-          <path d="M14 20V23" />
-          <path d="M10.5 23H17.5" />
-          <path d="M9 14.5C9 12 10.6 10.6 12.6 10.6C13.2 9.1 14.8 8.4 16.3 9.1C17.8 9.7 19 11.4 19 14.5" />
-          <circle cx="14.5" cy="7.2" r="1.4" />
-          <path d="M15.4 6.1L17.4 4.4" />
+          {/* Traditional layered cake / pastry slice on a plate */}
+          <path d="M5.5 21H22.5" />
+          <path d="M7.5 18.5V12.2L18.5 8.2L20.5 12.2V18.5H7.5Z" />
+          <path d="M7.5 14.2H20.5" />
+          <path d="M7.5 16.5H20.5" />
+          <circle cx="14.2" cy="7.2" r="1.35" />
+          <path d="M15.3 6.2C16.2 5.4 17.2 5.2 18 5.6" />
         </svg>
       );
     case 'minuman':

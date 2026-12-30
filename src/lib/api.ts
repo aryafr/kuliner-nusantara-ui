@@ -211,14 +211,21 @@ function buildAiChefReply(userText: string): {
     lower.includes('kopi') ||
     lower.includes('wedang') ||
     lower.includes('jahe') ||
-    lower.includes('hangat');
-  const wantsDessert =
-    lower.includes('jajan') ||
-    lower.includes('manis') ||
-    lower.includes('klepon') ||
+    lower.includes('hangat') ||
     lower.includes('cendol') ||
     lower.includes('dawet') ||
-    lower.includes('dessert');
+    lower.includes('campur') ||
+    lower.includes('es ');
+  const wantsDessert =
+    lower.includes('jajan') ||
+    lower.includes('kue') ||
+    lower.includes('manis') ||
+    lower.includes('klepon') ||
+    lower.includes('martabak') ||
+    lower.includes('pisang') ||
+    lower.includes('serabi') ||
+    lower.includes('lupis') ||
+    lower.includes('bika');
 
   let candidates = [...DISHES];
   if (noPeanut) candidates = candidates.filter((d) => !d.hasPeanut);

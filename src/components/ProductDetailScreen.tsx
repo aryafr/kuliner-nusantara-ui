@@ -13,7 +13,7 @@ import {
   Share2,
   Sparkles,
 } from 'lucide-react';
-import { ADDONS, SWEET_ADDONS, formatRupiah } from '../data/menu';
+import { ADDONS, DRINK_ADDONS, SNACK_ADDONS, formatRupiah } from '../data/menu';
 import type { AddonItem, DishItem, SpiceLevel } from '../types/food';
 import { AddToCartPill } from './AddToCartPill';
 import { HeroBowlDepth } from './HeroBowlDepth';
@@ -80,8 +80,14 @@ export function ProductDetailScreen({
     );
   }
 
-  const isSweetItem = dish.category === 'jajanan' || dish.category === 'minuman';
-  const activeAddonsCatalog = isSweetItem ? SWEET_ADDONS : ADDONS;
+  const isSnackItem = dish.category === 'jajanan';
+  const isDrinkItem = dish.category === 'minuman';
+  const isSweetItem = isSnackItem || isDrinkItem;
+  const activeAddonsCatalog = isSnackItem
+    ? SNACK_ADDONS
+    : isDrinkItem
+      ? DRINK_ADDONS
+      : ADDONS;
   const activeFlavorLevels = isSweetItem ? SWEET_LEVELS : SPICE_LEVELS;
 
   const selectedAddons = activeAddonsCatalog.filter((a) =>
@@ -278,7 +284,11 @@ export function ProductDetailScreen({
           >
             <span className="flex items-center gap-1.5">
               <Sparkles className="h-3 w-3 text-[#C48236]" />
-              {isSweetItem ? 'Topping & Gula Ekstra' : 'Sambal & Topping Ekstra'}
+              {isSnackItem
+                ? 'Topping Kue & Gula'
+                : isDrinkItem
+                  ? 'Topping Minuman & Es'
+                  : 'Sambal & Topping Ekstra'}
               {selectedAddons.length > 0 && (
                 <span className="rounded-full bg-[#0D0D0D] px-1.5 py-0.2 text-[9.5px] text-white">
                   +{selectedAddons.length}

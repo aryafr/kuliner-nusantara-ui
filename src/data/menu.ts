@@ -24,11 +24,18 @@ export const ADDONS: AddonItem[] = [
   { id: 'nasi-uduk', name: 'Nasi Uduk', price: 8000, kind: 'topping' },
 ];
 
-export const SWEET_ADDONS: AddonItem[] = [
+export const SNACK_ADDONS: AddonItem[] = [
+  { id: 'ekstra-aren', name: 'Ekstra Gula Aren', price: 4000, kind: 'topping' },
+  { id: 'keju-parut', name: 'Keju Parut', price: 5000, kind: 'topping' },
+  { id: 'kelapa-parut', name: 'Kelapa Parut', price: 3000, kind: 'topping' },
+  { id: 'cokelat-meses', name: 'Cokelat Meses', price: 4000, kind: 'topping' },
+];
+
+export const DRINK_ADDONS: AddonItem[] = [
   { id: 'ekstra-aren', name: 'Ekstra Gula Aren', price: 4000, kind: 'topping' },
   { id: 'topping-nangka', name: 'Potongan Nangka', price: 5000, kind: 'topping' },
-  { id: 'kelapa-parut', name: 'Kelapa Parut', price: 3000, kind: 'topping' },
   { id: 'santan-gurih', name: 'Ekstra Santan', price: 4000, kind: 'topping' },
+  { id: 'biji-selasih', name: 'Cincau & Selasih', price: 4000, kind: 'topping' },
 ];
 
 export const REGION_MISSIONS: { key: RegionStampKey; label: string; city: string }[] = [
@@ -395,7 +402,7 @@ export const DISHES: DishItem[] = [
   },
 
   // =========================================================================
-  // 3. JAJANAN — Es & Kue Tradisional (9 Menu -> 3 Halaman Paging)
+  // 3. JAJANAN — 100% Kue & Camilan Padat Tradisional (7 Menu -> 3 Halaman)
   // =========================================================================
   {
     id: 'klepon-pandan',
@@ -436,23 +443,23 @@ export const DISHES: DishItem[] = [
     heroScale: 1.02,
   },
   {
-    id: 'es-cendol-dawet',
-    name: 'Es Cendol',
-    subtitle: 'Pandan, santan & gula aren',
-    price: 26000,
-    prepTime: '8 Menit',
+    id: 'martabak-pandan',
+    name: 'Martabak Pandan',
+    subtitle: 'Keju, cokelat & kacang panggang',
+    price: 32000,
+    prepTime: '14 Menit',
     region: 'Bandung, Jawa Barat',
     regionKey: 'jawa',
-    calories: '275 kkal',
-    caloriesNum: 275,
+    calories: '360 kkal',
+    caloriesNum: 360,
     description:
-      'Es Cendol Dawet khas Nusantara dengan butiran pandan alami, kuah santan gurih, potongan nangka matang, dan lelehan gula aren organik.',
-    image: './assets/es-cendol.webp',
+      'Martabak manis pandan bersarang lembut dengan topping melimpah keju cheddar parut, meses cokelat, kacang panggang, dan susu kental manis.',
+    image: './assets/martabak-pandan.webp',
     category: 'jajanan',
     featured: true,
     isSpicy: false,
-    hasPeanut: false,
-    cardScale: 1.08,
+    hasPeanut: true,
+    cardScale: 1.06,
     heroScale: 1.04,
   },
   {
@@ -473,44 +480,6 @@ export const DISHES: DishItem[] = [
     hasPeanut: false,
     cardScale: 1.04,
     heroScale: 1.02,
-  },
-  {
-    id: 'martabak-pandan',
-    name: 'Martabak Pandan',
-    subtitle: 'Keju & cokelat',
-    price: 32000,
-    prepTime: '14 Menit',
-    region: 'Bandung, Jawa Barat',
-    regionKey: 'jawa',
-    calories: '360 kkal',
-    caloriesNum: 360,
-    description:
-      'Martabak manis pandan bersarang lembut dengan topping melimpah keju cheddar parut, meses cokelat, kacang panggang, dan susu kental manis.',
-    image: './assets/martabak-pandan.webp',
-    category: 'jajanan',
-    isSpicy: false,
-    hasPeanut: true,
-    cardScale: 1.04,
-    heroScale: 1.02,
-  },
-  {
-    id: 'es-campur-nusantara',
-    name: 'Es Campur',
-    subtitle: 'Alpukat, nangka & cocopandan',
-    price: 28000,
-    prepTime: '8 Menit',
-    region: 'Jakarta',
-    regionKey: 'jawa',
-    calories: '295 kkal',
-    caloriesNum: 295,
-    description:
-      'Es serut segar disiram sirup cocopandan dan santan lembut, dipenuhi potongan alpukat mentega, nangka harum, cincau hitam, kolang-kaling, dan kelapa muda.',
-    image: './assets/es-campur.webp',
-    category: 'jajanan',
-    isSpicy: false,
-    hasPeanut: false,
-    cardScale: 1.06,
-    heroScale: 1.04,
   },
   {
     id: 'serabi-solo',
@@ -571,7 +540,7 @@ export const DISHES: DishItem[] = [
   },
 
   // =========================================================================
-  // 4. MINUMAN — Kopi, Teh & Wedang Rempah (9 Menu -> 3 Halaman Paging)
+  // 4. MINUMAN — 100% Kopi, Teh, Wedang & Es Tradisional (11 Menu -> 4 Hal.)
   // =========================================================================
   {
     id: 'es-kopi-gula-aren',
@@ -612,9 +581,29 @@ export const DISHES: DishItem[] = [
     heroScale: 1.02,
   },
   {
+    id: 'es-cendol-dawet',
+    name: 'Es Cendol',
+    subtitle: 'Pandan, santan & gula aren',
+    price: 26000,
+    prepTime: '8 Menit',
+    region: 'Bandung, Jawa Barat',
+    regionKey: 'jawa',
+    calories: '275 kkal',
+    caloriesNum: 275,
+    description:
+      'Minuman es tradisional khas Nusantara dengan butiran cendol pandan alami, kuah santan gurih, potongan nangka matang, dan lelehan gula aren organik.',
+    image: './assets/es-cendol.webp',
+    category: 'minuman',
+    featured: true,
+    isSpicy: false,
+    hasPeanut: false,
+    cardScale: 1.08,
+    heroScale: 1.04,
+  },
+  {
     id: 'es-teh-tarik',
     name: 'Es Teh Tarik',
-    subtitle: 'Teh rempah creamy berbusa',
+    subtitle: 'Teh rempah creamy',
     price: 21000,
     prepTime: '5 Menit',
     region: 'Padang / Aceh',
@@ -625,7 +614,6 @@ export const DISHES: DishItem[] = [
       'Racikan teh hitam pekat ditarik hingga menghasilkan buih lembut creamy bersama susu evaporasi dan es batu kristal yang menyegarkan.',
     image: './assets/es-teh-tarik.webp',
     category: 'minuman',
-    featured: true,
     isSpicy: false,
     hasPeanut: false,
     cardScale: 1.06,
@@ -649,6 +637,25 @@ export const DISHES: DishItem[] = [
     hasPeanut: false,
     cardScale: 1.04,
     heroScale: 1.02,
+  },
+  {
+    id: 'es-campur-nusantara',
+    name: 'Es Campur',
+    subtitle: 'Alpukat, nangka & cocopandan',
+    price: 28000,
+    prepTime: '8 Menit',
+    region: 'Jakarta',
+    regionKey: 'jawa',
+    calories: '295 kkal',
+    caloriesNum: 295,
+    description:
+      'Minuman es serut segar disiram sirup cocopandan dan santan lembut, dipenuhi potongan alpukat mentega, nangka harum, cincau hitam, kolang-kaling, dan kelapa muda.',
+    image: './assets/es-campur.webp',
+    category: 'minuman',
+    isSpicy: false,
+    hasPeanut: false,
+    cardScale: 1.06,
+    heroScale: 1.04,
   },
   {
     id: 'es-cincau-aren',
