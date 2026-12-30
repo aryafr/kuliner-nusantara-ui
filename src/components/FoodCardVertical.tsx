@@ -27,10 +27,10 @@ export function FoodCardVertical({
     <GlassCard
       interactive
       onClick={() => onSelect(dish)}
-      className="group relative mt-[42px] flex cursor-pointer flex-col justify-between px-3.5 pt-[76px] pb-3.5"
+      className="group relative mt-[30px] flex cursor-pointer flex-col justify-between px-3 pt-[58px] pb-2.5 lg:mt-[42px] lg:px-3.5 lg:pt-[76px] lg:pb-3.5"
     >
       {/* Overflowing circular top-down plate */}
-      <div className="pointer-events-none absolute -top-[46px] left-1/2 z-10 h-[116px] w-[116px] -translate-x-1/2">
+      <div className="pointer-events-none absolute -top-[34px] left-1/2 z-10 h-[92px] w-[92px] -translate-x-1/2 lg:-top-[46px] lg:h-[116px] lg:w-[116px]">
         <motion.img
           layoutId={enableLayoutMorph ? `dish-image-${dish.id}` : undefined}
           src={dish.image}
@@ -55,7 +55,7 @@ export function FoodCardVertical({
       </div>
 
       {/* Price + Heart micro-interaction */}
-      <div className="mt-3 flex items-center justify-between">
+      <div className="mt-2 flex items-center justify-between lg:mt-3">
         <span className="text-[12px] font-bold tracking-[-0.01em] text-[#111111]">
           {formatRupiah(dish.price)}
         </span>

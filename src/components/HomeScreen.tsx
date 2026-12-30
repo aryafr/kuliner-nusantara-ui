@@ -135,7 +135,7 @@ export function HomeScreen({
   const liveOrder = orders.find((o) => o.status !== 'Tiba') ?? null;
 
   return (
-    <div className="phone-glass-home relative flex min-h-[748px] w-full max-w-[356px] flex-col justify-between overflow-visible rounded-[38px] px-6 pt-7 pb-5 lg:w-[356px]">
+    <div className="phone-glass-home relative flex h-full min-h-0 w-full max-w-[390px] flex-col justify-between overflow-visible rounded-[32px] px-4.5 pt-4 pb-3.5 lg:h-auto lg:min-h-[748px] lg:w-[356px] lg:max-w-[356px] lg:rounded-[38px] lg:px-6 lg:pt-7 lg:pb-5">
       {/* Asymmetrical Black Floating Cart Button protruding top-right */}
       <FloatingCartBadge
         count={cartCount}
@@ -143,7 +143,7 @@ export function HomeScreen({
         pulseKey={cartPulseKey}
       />
 
-      <div className="flex-1 overflow-visible">
+      <div className="flex min-h-0 flex-1 flex-col overflow-visible">
         {/* Minimalist 2-line menu header + Compact Address/Branch Selector Pill */}
         <header className="flex items-center gap-2.5 pr-9">
           <motion.button
@@ -179,52 +179,54 @@ export function HomeScreen({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ type: 'spring', stiffness: 280, damping: 24 }}
-              className="overflow-visible"
+              className="flex min-h-0 flex-1 flex-col justify-between overflow-visible"
             >
-              {/* Title & Subtitle + Optional Live Order Tracking Pill */}
-              <section className="mt-4">
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <h1 className="text-[23.5px] leading-[1.15] font-bold tracking-[-0.025em] text-[#111111]">
-                      Kuliner Nusantara
-                    </h1>
-                    <p className="mt-1 text-[12px] font-medium text-[#7A7571]">
-                      Masakan segar, halal, &amp; kaya rempah
-                    </p>
+              <div>
+                {/* Title & Subtitle + Optional Live Order Tracking Pill */}
+                <section className="mt-2 lg:mt-4">
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <h1 className="text-[20px] leading-[1.15] font-bold tracking-[-0.025em] text-[#111111] sm:text-[22px] lg:text-[23.5px]">
+                        Kuliner Nusantara
+                      </h1>
+                      <p className="mt-0.5 text-[11px] font-medium text-[#7A7571] lg:mt-1 lg:text-[12px]">
+                        Masakan segar, halal, &amp; kaya rempah
+                      </p>
+                    </div>
+
+                    {liveOrder && (
+                      <motion.button
+                        type="button"
+                        initial={{ scale: 0.85, opacity: 0 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        whileTap={{ scale: 0.94 }}
+                        onClick={() => onOpenOrderTracking(liveOrder)}
+                        className="mt-0.5 flex shrink-0 cursor-pointer items-center gap-1 rounded-full bg-[#0D0D0D] px-2.5 py-1 text-[9.5px] font-bold text-[#D4DEC8] shadow-md"
+                      >
+                        <Bike className="h-3 w-3" />
+                        Lacak
+                      </motion.button>
+                    )}
                   </div>
+                </section>
 
-                  {liveOrder && (
-                    <motion.button
-                      type="button"
-                      initial={{ scale: 0.85, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      whileTap={{ scale: 0.94 }}
-                      onClick={() => onOpenOrderTracking(liveOrder)}
-                      className="mt-0.5 flex shrink-0 cursor-pointer items-center gap-1 rounded-full bg-[#0D0D0D] px-2.5 py-1 text-[9.5px] font-bold text-[#D4DEC8] shadow-md"
-                    >
-                      <Bike className="h-3 w-3" />
-                      Lacak
-                    </motion.button>
-                  )}
-                </div>
-              </section>
-
-              {/* Category Row: 4 Rounded-Square Frosted Buttons */}
-              <section
-                aria-label="Kategori makanan Indonesia"
-                className="mt-5 flex items-center justify-between gap-3"
-              >
-                {CATEGORIES.map((cat) => (
-                  <CategoryPill
-                    key={cat.id}
-                    id={cat.id}
-                    label={cat.label}
-                    active={activeCategory === cat.id}
-                    layoutGroupId={`category-pill-${layoutNamespace}`}
-                    onSelect={onSelectCategory}
-                  />
-                ))}
-              </section>
+                {/* Category Row: 4 Rounded-Square Frosted Buttons */}
+                <section
+                  aria-label="Kategori makanan Indonesia"
+                  className="mt-3 flex items-center justify-between gap-2.5 lg:mt-5 lg:gap-3"
+                >
+                  {CATEGORIES.map((cat) => (
+                    <CategoryPill
+                      key={cat.id}
+                      id={cat.id}
+                      label={cat.label}
+                      active={activeCategory === cat.id}
+                      layoutGroupId={`category-pill-${layoutNamespace}`}
+                      onSelect={onSelectCategory}
+                    />
+                  ))}
+                </section>
+              </div>
 
               {/* Paginated 2-Column Product Grid + Featured Horizontal Card */}
               <AnimatePresence mode="wait" custom={pageDirection}>
@@ -234,10 +236,10 @@ export function HomeScreen({
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: pageDirection * -24 }}
                   transition={{ type: 'spring', stiffness: 260, damping: 24 }}
-                  className="mt-4 min-h-[346px] space-y-5 overflow-visible"
+                  className="mt-2 flex flex-1 flex-col justify-center space-y-3 overflow-visible lg:mt-4 lg:min-h-[346px] lg:flex-none lg:justify-start lg:space-y-5"
                 >
                   {gridDishes.length > 0 && (
-                    <div className="grid grid-cols-2 gap-4 overflow-visible">
+                    <div className="grid grid-cols-2 gap-3 overflow-visible lg:gap-4">
                       {gridDishes.map((dish) => (
                         <FoodCardVertical
                           key={dish.id}
@@ -252,7 +254,7 @@ export function HomeScreen({
                   )}
 
                   {featuredDish && (
-                    <div className={`${gridDishes.length === 0 ? 'pt-6' : 'pt-1'} overflow-visible`}>
+                    <div className={`${gridDishes.length === 0 ? 'pt-4 lg:pt-6' : 'pt-0.5 lg:pt-1'} overflow-visible`}>
                       <FoodCardHorizontal
                         dish={featuredDish}
                         onSelect={onSelectDish}
@@ -267,7 +269,7 @@ export function HomeScreen({
               {totalPages > 1 && (
                 <div
                   aria-label="Navigasi halaman menu"
-                  className="mt-3.5 flex items-center justify-between px-1"
+                  className="mt-1.5 flex shrink-0 items-center justify-between px-1 lg:mt-3.5"
                 >
                   <motion.button
                     type="button"
@@ -359,7 +361,7 @@ export function HomeScreen({
       </div>
 
       {/* Floating Bottom Black Pill Dock */}
-      <div className="mt-4">
+      <div className="mt-2.5 shrink-0 lg:mt-4">
         <FloatingBottomNav
           activeTab={activeTab}
           onChange={onChangeTab}

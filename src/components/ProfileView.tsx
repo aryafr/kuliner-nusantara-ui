@@ -61,7 +61,7 @@ export function ProfileView({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -8 }}
       transition={{ type: 'spring', stiffness: 280, damping: 24 }}
-      className="mt-4 flex max-h-[485px] flex-col gap-3.5 overflow-y-auto pr-0.5"
+      className="mt-3 flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto pr-0.5 lg:mt-4 lg:max-h-[485px] lg:flex-none lg:gap-3.5"
     >
       {/* User Card + Auth Trigger */}
       <div className="flex items-center gap-3 rounded-[22px] border border-white/65 bg-white/55 p-3">

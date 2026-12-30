@@ -91,7 +91,7 @@ export function ProductDetailScreen({
   const totalPrice = (dish.price + addonsUnitPrice) * quantity;
 
   return (
-    <div className="phone-glass-detail relative flex min-h-[748px] w-full max-w-[356px] flex-col justify-between overflow-visible rounded-[38px] px-6 pt-7 pb-6 lg:w-[356px]">
+    <div className="phone-glass-detail relative flex h-full min-h-0 w-full max-w-[390px] flex-col justify-between overflow-visible rounded-[32px] px-5 pt-4 pb-4 lg:h-auto lg:min-h-[748px] lg:w-[356px] lg:max-w-[356px] lg:rounded-[38px] lg:px-6 lg:pt-7 lg:pb-6">
       {/* Header: Back Chevron & Interactive Vertical 3-dots Menu */}
       <header className="relative z-40 flex items-center justify-between">
         <motion.button
@@ -213,7 +213,7 @@ export function ProductDetailScreen({
           )}
         </AnimatePresence>
 
-        <p className="mt-2 text-[11.2px] leading-[1.56] font-medium text-[#4F4B47]">
+        <p className="mt-1.5 line-clamp-3 text-[11px] leading-[1.52] font-medium text-[#4F4B47] lg:mt-2 lg:line-clamp-none lg:text-[11.2px] lg:leading-[1.56]">
           {dish.description}
         </p>
 
@@ -329,7 +329,7 @@ export function ProductDetailScreen({
       </motion.section>
 
       {/* Footer Bar: Total Harga, Frosted Heart Toggle & Protruding Black Add to Cart Pill */}
-      <footer className="relative z-30 mt-4 flex items-end justify-between gap-2">
+      <footer className="relative z-30 mt-3 flex shrink-0 items-end justify-between gap-2 lg:mt-4">
         <div className="flex flex-col">
           <span className="text-[10.5px] font-medium text-[#4B4744]">
             Total Harga

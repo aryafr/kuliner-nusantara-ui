@@ -43,7 +43,7 @@ export function ChatView({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -8 }}
       transition={{ type: 'spring', stiffness: 280, damping: 24 }}
-      className="mt-4 flex h-[485px] flex-col justify-between"
+      className="mt-3 flex min-h-0 flex-1 flex-col justify-between lg:mt-4 lg:h-[485px] lg:flex-none"
     >
       {/* AI Chef Header */}
       <div className="flex items-center gap-3 rounded-[20px] border border-white/60 bg-white/52 p-3">

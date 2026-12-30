@@ -26,7 +26,7 @@ export function WalletView({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -8 }}
       transition={{ type: 'spring', stiffness: 280, damping: 24 }}
-      className="mt-4 flex flex-col gap-4"
+      className="mt-3 flex min-h-0 flex-1 flex-col gap-3.5 overflow-y-auto pr-0.5 lg:mt-4 lg:flex-none lg:gap-4 lg:overflow-visible"
     >
       <div>
         <h2 className="text-[21px] font-bold tracking-[-0.025em] text-[#111111]">

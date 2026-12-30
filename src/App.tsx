@@ -53,6 +53,9 @@ const FALLBACK_USER: UserProfile = {
 };
 
 export function App() {
+  const [isDesktop, setIsDesktop] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 1024 : true
+  );
   const [viewMode, setViewMode] = useState<ViewMode>('showcase');
   const [ambientTheme, setAmbientTheme] = useState<AmbientTheme>('warm');
   const [caseStudyOpen, setCaseStudyOpen] = useState(false);
@@ -158,9 +161,19 @@ export function App() {
     }
   }
 
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const sync = () => setIsDesktop(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+
+  const effectiveViewMode: ViewMode = isDesktop ? viewMode : 'interactive';
+
   function handleSelectDish(dish: DishItem) {
     setSelectedDish(dish);
-    if (viewMode === 'interactive') {
+    if (effectiveViewMode === 'interactive') {
       setMobileScreen('detail');
     }
   }
@@ -395,10 +408,10 @@ export function App() {
     <div
       className={`${
         isNight ? 'mesh-backdrop-night' : 'mesh-backdrop'
-      } relative flex min-h-screen w-full flex-col items-center justify-center px-6 py-10 sm:px-10`}
+      } relative flex h-dvh w-full flex-col items-center justify-between overflow-hidden px-3.5 py-2.5 lg:h-auto lg:min-h-screen lg:justify-center lg:overflow-visible lg:px-10 lg:py-10`}
     >
-      {/* Top Floating Controls: View Mode Switcher + Ambient Mesh Theme Toggle */}
-      <div className="mb-7 flex flex-wrap items-center justify-center gap-2.5">
+      {/* Top Floating Controls: View Mode Switcher + Ambient Mesh Theme Toggle (+ Mobile Case Study Trigger) */}
+      <div className="mb-2 flex w-full max-w-[390px] shrink-0 items-center justify-between gap-2 lg:mb-7 lg:w-auto lg:max-w-none lg:justify-center lg:gap-2.5">
         <div
           className={`hidden items-center gap-1 rounded-full border p-1 shadow-[0_10px_28px_-12px_rgba(30,24,18,0.25)] backdrop-blur-xl lg:flex ${
             isNight
@@ -466,7 +479,7 @@ export function App() {
               ? 'Ganti tema ke Warm Peach (Siang Hangat)'
               : 'Ganti tema ke Sage Night (Malam Elegan)'
           }
-          className={`flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-2 text-[11.5px] font-semibold shadow-[0_10px_28px_-12px_rgba(30,24,18,0.22)] backdrop-blur-xl transition-colors ${
+          className={`flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-semibold shadow-[0_10px_28px_-12px_rgba(30,24,18,0.22)] backdrop-blur-xl transition-colors lg:px-3.5 lg:py-2 lg:text-[11.5px] ${
             isNight
               ? 'border-white/20 bg-white/12 text-[#E8EEE4] hover:bg-white/20'
               : 'border-white/55 bg-white/42 text-[#222222] hover:bg-white/70'
@@ -484,11 +497,27 @@ export function App() {
             </>
           )}
         </motion.button>
+
+        {/* Compact Mobile Case-Study Trigger (keeps bottom nav unobstructed) */}
+        <motion.button
+          type="button"
+          whileTap={{ scale: 0.94 }}
+          onClick={() => setCaseStudyOpen(true)}
+          aria-label="Buka Design System dan Case Study"
+          className={`flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-semibold backdrop-blur-xl transition-colors lg:hidden ${
+            isNight
+              ? 'border-white/20 bg-white/12 text-white/90'
+              : 'border-white/60 bg-white/48 text-[#1A1A1A]'
+          }`}
+        >
+          <Palette className="h-3.5 w-3.5" />
+          <span>Info • Arya</span>
+        </motion.button>
       </div>
 
       {/* Main Stage */}
-      <main className="relative flex w-full max-w-[920px] items-center justify-center overflow-visible">
-        {viewMode === 'showcase' ? (
+      <main className="relative flex min-h-0 w-full max-w-[920px] flex-1 items-center justify-center overflow-visible lg:flex-none">
+        {effectiveViewMode === 'showcase' ? (
           <div className="flex w-full flex-col items-center justify-center gap-16 lg:flex-row lg:items-stretch lg:gap-[88px]">
             <HomeScreen
               {...sharedHomeProps}
@@ -523,7 +552,7 @@ export function App() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.97 }}
                   transition={{ type: 'spring', stiffness: 260, damping: 24 }}
-                  className="w-full max-w-[356px] overflow-visible"
+                  className="h-full w-full max-w-[390px] overflow-visible lg:h-auto lg:max-w-[356px]"
                 >
                   <HomeScreen
                     {...sharedHomeProps}
@@ -538,7 +567,7 @@ export function App() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.97 }}
                   transition={{ type: 'spring', stiffness: 260, damping: 24 }}
-                  className="w-full max-w-[356px] overflow-visible"
+                  className="h-full w-full max-w-[390px] overflow-visible lg:h-auto lg:max-w-[356px]"
                 >
                   <ProductDetailScreen
                     dish={selectedDish}
@@ -623,14 +652,14 @@ export function App() {
         onCheckout={handleCheckout}
       />
 
-      {/* Subtle Floating Mini Branding Watermark / Case-Study Trigger */}
+      {/* Subtle Floating Mini Branding Watermark / Case-Study Trigger (Desktop corner) */}
       <motion.button
         type="button"
         whileHover={{ y: -2 }}
         whileTap={{ scale: 0.95 }}
         onClick={() => setCaseStudyOpen(true)}
         aria-label="Buka Design System dan Case Study"
-        className={`fixed right-5 bottom-5 z-30 flex cursor-pointer items-center gap-2 rounded-full border px-3.5 py-2 text-[11px] font-semibold shadow-lg backdrop-blur-xl transition-colors ${
+        className={`fixed right-5 bottom-5 z-30 hidden cursor-pointer items-center gap-2 rounded-full border px-3.5 py-2 text-[11px] font-semibold shadow-lg backdrop-blur-xl transition-colors lg:flex ${
           isNight
             ? 'border-white/20 bg-white/12 text-white/90 hover:bg-white/20'
             : 'border-white/65 bg-white/55 text-[#1A1A1A] hover:bg-white/85'

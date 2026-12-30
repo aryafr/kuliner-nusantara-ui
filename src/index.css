@@ -20,6 +20,18 @@
     color: #111111;
     overflow-x: hidden;
   }
+
+  /* Lock mobile viewport to exact 100dvh with zero vertical/horizontal scroll */
+  @media (max-width: 1023px) {
+    html,
+    body,
+    #root {
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+  }
 }
 
 /* Dreamy Gaussian-blurred mesh gradient backdrop — Warm Peach (Default Day) */

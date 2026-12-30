@@ -37,7 +37,7 @@ export function FloatingCartBadge({
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.93 }}
       aria-label={`Open shopping cart (${count} items)`}
-      className="group absolute -top-[14px] -right-[10px] z-30 flex h-[54px] w-[46px] cursor-pointer items-center justify-center bg-[#0D0D0D] text-white shadow-[0_14px_26px_-6px_rgba(13,13,13,0.48)] transition-shadow hover:shadow-[0_18px_32px_-6px_rgba(13,13,13,0.6)]"
+      className="group absolute -top-[8px] -right-[4px] z-30 flex h-[48px] w-[42px] cursor-pointer items-center justify-center bg-[#0D0D0D] text-white shadow-[0_14px_26px_-6px_rgba(13,13,13,0.48)] transition-shadow hover:shadow-[0_18px_32px_-6px_rgba(13,13,13,0.6)] lg:-top-[14px] lg:-right-[10px] lg:h-[54px] lg:w-[46px]"
       style={{
         borderRadius: '14px 14px 26px 14px',
       }}

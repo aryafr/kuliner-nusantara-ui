@@ -19,7 +19,7 @@ export function AddToCartPill({ onAdd, justAdded = false }: AddToCartPillProps) 
       whileHover={{ scale: 1.03 }}
       whileTap={{ scale: 0.95 }}
       transition={{ type: 'spring', stiffness: 320, damping: 20 }}
-      className="group relative -mr-[38px] flex h-[54px] cursor-pointer items-center gap-3 bg-[#0D0D0D] pr-2.5 pl-5 text-white shadow-[0_18px_32px_-8px_rgba(13,13,13,0.45)]"
+      className="group relative -mr-[14px] flex h-[50px] cursor-pointer items-center gap-3 bg-[#0D0D0D] pr-2.5 pl-4.5 text-white shadow-[0_18px_32px_-8px_rgba(13,13,13,0.45)] lg:-mr-[38px] lg:h-[54px] lg:pl-5"
       style={{
         borderRadius: '20px 30px 30px 4px',
       }}

@@ -64,7 +64,7 @@ export function HeroBowlDepth({
       ref={stageRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className="relative -mx-9 my-0.5 flex h-[328px] items-center justify-center select-none"
+      className="relative -mx-4 my-0 flex h-[215px] shrink-0 items-center justify-center select-none sm:h-[250px] lg:-mx-9 lg:my-0.5 lg:h-[328px]"
       style={{ perspective: 900 }}
     >
       {/* Layer 1: Soft directional ambient & contact shadow */}
@@ -74,7 +74,7 @@ export function HeroBowlDepth({
         initial={{ opacity: 0, scale: 0.85 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ type: 'spring', stiffness: 200, damping: 24 }}
-        className="pointer-events-none absolute top-[54%] left-[47%] h-[242px] w-[242px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(26,20,14,0.30)_0%,rgba(26,20,14,0.12)_48%,transparent_72%)] blur-[14px]"
+        className="pointer-events-none absolute top-[54%] left-[47%] h-[168px] w-[168px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(26,20,14,0.30)_0%,rgba(26,20,14,0.12)_48%,transparent_72%)] blur-[14px] lg:h-[242px] lg:w-[242px]"
       />
 
       {/* Layer 2: Oversized Hero Bowl breaking past container width */}
@@ -86,7 +86,7 @@ export function HeroBowlDepth({
           rotateY: bowlRotateY,
           transformStyle: 'preserve-3d',
         }}
-        className="relative z-20 flex h-[342px] w-[386px] items-center justify-center"
+        className="relative z-20 flex h-[220px] w-[250px] items-center justify-center sm:h-[255px] sm:w-[288px] lg:h-[342px] lg:w-[386px]"
       >
         <motion.img
           key={dish.id}
@@ -105,7 +105,7 @@ export function HeroBowlDepth({
       <motion.div
         aria-hidden="true"
         style={{ x: leafNearX, y: leafNearY }}
-        className="pointer-events-none absolute -bottom-[20px] -left-[20px] z-30 h-[82px] w-[72px]"
+        className="pointer-events-none absolute -bottom-[8px] left-[2px] z-30 h-[56px] w-[50px] lg:-bottom-[20px] lg:-left-[20px] lg:h-[82px] lg:w-[72px]"
       >
         <motion.img
           src="./assets/leaf-spinach.png"
@@ -132,7 +132,7 @@ export function HeroBowlDepth({
       <motion.div
         aria-hidden="true"
         style={{ x: leafNearX, y: leafNearY }}
-        className="pointer-events-none absolute -right-[24px] bottom-[22px] z-30 h-[70px] w-[56px]"
+        className="pointer-events-none absolute right-[2px] bottom-[12px] z-30 h-[48px] w-[40px] lg:-right-[24px] lg:bottom-[22px] lg:h-[70px] lg:w-[56px]"
       >
         <motion.img
           src="./assets/leaf-basil.png"

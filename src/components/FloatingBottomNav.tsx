@@ -26,7 +26,7 @@ export function FloatingBottomNav({
   return (
     <nav
       aria-label="Primary navigation"
-      className="relative z-20 flex h-[60px] w-full items-center justify-between rounded-full bg-[#0D0D0D] px-3 shadow-[0_18px_36px_-10px_rgba(13,13,13,0.45)]"
+      className="relative z-20 flex h-[54px] w-full items-center justify-between rounded-full bg-[#0D0D0D] px-3 shadow-[0_18px_36px_-10px_rgba(13,13,13,0.45)] lg:h-[60px]"
     >
       {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
         const isActive = activeTab === id;
