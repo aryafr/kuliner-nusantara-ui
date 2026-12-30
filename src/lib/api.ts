@@ -94,7 +94,7 @@ function createDefaultUser(
     loyaltyPoints: 120,
     defaultSpice: 'sedang',
     isAuthenticated,
-    favorites: { 'kari-telur-nusantara': true },
+    favorites: { 'rendang-padang': true },
     addresses: DEFAULT_ADDRESSES.map((a) => ({ ...a })),
     orders: [],
     loyaltyStamps: [

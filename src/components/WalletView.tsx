@@ -26,7 +26,7 @@ export function WalletView({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -8 }}
       transition={{ type: 'spring', stiffness: 280, damping: 24 }}
-      className="mt-3 flex min-h-0 flex-1 flex-col gap-3.5 overflow-y-auto pr-0.5 lg:mt-4 lg:flex-none lg:gap-4 lg:overflow-visible"
+      className="no-scrollbar mt-3 flex min-h-0 flex-1 flex-col gap-3.5 overflow-y-auto lg:mt-4 lg:h-[602px] lg:flex-none lg:gap-4"
     >
       <div>
         <h2 className="text-[21px] font-bold tracking-[-0.025em] text-[#111111]">
@@ -37,8 +37,8 @@ export function WalletView({
         </p>
       </div>
 
-      {/* Obsidian Balance Card */}
-      <div className="relative overflow-hidden rounded-[24px] bg-[#0D0D0D] p-4.5 text-white shadow-[0_18px_32px_-10px_rgba(13,13,13,0.42)]">
+      {/* Deep Pandan Balance Card */}
+      <div className="relative overflow-hidden rounded-[24px] bg-[#182820] p-4.5 text-white shadow-[0_18px_32px_-10px_rgba(24,40,32,0.45)]">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-10 -right-10 h-28 w-28 rounded-full bg-white/10 blur-2xl"
@@ -102,8 +102,8 @@ export function WalletView({
                 onClick={() => onSelectVoucher(isSelected ? null : v)}
                 className={`flex w-full cursor-pointer items-center justify-between rounded-[18px] border px-3.5 py-2.5 text-left transition-all ${
                   isSelected
-                    ? 'border-[#0D0D0D] bg-[#0D0D0D] text-white shadow-md'
-                    : 'border-white/60 bg-white/50 text-[#111111] hover:bg-white/75'
+                    ? 'border-[#182820] bg-[#182820] text-white shadow-md'
+                    : 'border-white/60 bg-white/50 text-[#182820] hover:bg-white/75'
                 }`}
               >
                 <div>
@@ -144,7 +144,7 @@ export function WalletView({
             Belum ada transaksi. Checkout pesanan dari keranjang untuk melihat riwayat.
           </div>
         ) : (
-          <div className="max-h-[110px] space-y-1.5 overflow-y-auto pr-0.5">
+          <div className="no-scrollbar max-h-[130px] space-y-1.5 overflow-y-auto">
             {orders.slice(0, 3).map((ord) => (
               <div
                 key={ord.id}

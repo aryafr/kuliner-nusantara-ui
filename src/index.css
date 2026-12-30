@@ -40,6 +40,15 @@
   font-family: var(--font-serif);
 }
 
+/* Native app feel: hide scrollbars on internal containers while keeping touch/wheel scroll */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Warm Rempah ambient mesh backdrop (Day) — Terracotta sand, turmeric cream & pandan mist */
 .mesh-backdrop {
   background-color: #EAE4D9;

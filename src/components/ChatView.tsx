@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ChefHat, Plus, Send, Sparkles } from 'lucide-react';
 import { ADDONS, DISHES, formatRupiah } from '../data/menu';
@@ -16,11 +16,18 @@ export interface ChatViewProps {
 }
 
 const QUICK_REPLIES = [
-  'Makan siang pedas di bawah 40rb',
-  'Menu diet rendah kalori',
-  'Rekomendasi masakan Bali tanpa kacang',
+  'Pedas di bawah 40rb',
+  'Menu rendah kalori',
+  'Masakan Bali tanpa kacang',
+  'Minuman hangat',
 ];
 
+/**
+ * WhatsApp-style fixed-height AI Chef chat:
+ * - Zero visible scrollbar (`.no-scrollbar`)
+ * - Auto-scrolls smoothly to latest message / recommendation card
+ * - Compact single-row quick-reply rail for maximum chat reading space
+ */
 export function ChatView({
   messages,
   sending = false,
@@ -28,6 +35,14 @@ export function ChatView({
   onAddRecommendedToCart,
 }: ChatViewProps) {
   const [draft, setDraft] = useState('');
+  const threadRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = threadRef.current;
+    if (el) {
+      el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
+    }
+  }, [messages.length]);
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -43,32 +58,35 @@ export function ChatView({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -8 }}
       transition={{ type: 'spring', stiffness: 280, damping: 24 }}
-      className="mt-3 flex min-h-0 flex-1 flex-col justify-between lg:mt-4 lg:h-[485px] lg:flex-none"
+      className="mt-3 flex min-h-0 flex-1 flex-col justify-between lg:mt-4 lg:h-[602px] lg:flex-none"
     >
       {/* AI Chef Header */}
-      <div className="flex items-center gap-3 rounded-[20px] border border-white/60 bg-white/52 p-3">
-        <div className="relative flex h-10 w-10 items-center justify-center rounded-full bg-[#0D0D0D] text-white">
+      <div className="flex shrink-0 items-center gap-3 rounded-[20px] border border-white/65 bg-white/55 p-3">
+        <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#182820] text-white">
           <ChefHat className="h-5 w-5" />
           <span className="absolute right-0 bottom-0 h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2 ring-white" />
         </div>
-        <div>
+        <div className="min-w-0">
           <div className="flex items-center gap-1.5">
-            <h2 className="text-[14px] font-bold text-[#111111]">
-              AI Chef Nusantara
+            <h2 className="font-editorial truncate text-[15px] font-bold text-[#182820]">
+              AI Chef LokaRasa
             </h2>
-            <span className="flex items-center gap-0.5 rounded-full bg-[#0D0D0D] px-1.5 py-0.5 text-[9px] font-bold text-[#D4DEC8]">
-              <Sparkles className="h-2.5 w-2.5" />
+            <span className="flex shrink-0 items-center gap-0.5 rounded-full bg-[#182820] px-1.5 py-0.5 text-[9px] font-bold text-[#D1DFCE]">
+              <Sparkles className="h-2.5 w-2.5 text-[#D99B52]" />
               AI
             </span>
           </div>
-          <p className="text-[10.5px] font-medium text-[#6B6B6B]">
-            Paham budget, kalori, alergi &amp; langsung isi keranjang
+          <p className="truncate text-[10.5px] font-medium text-[#6C6760]">
+            Rekomendasi budget, kalori &amp; langsung ke keranjang
           </p>
         </div>
       </div>
 
-      {/* Chat Thread */}
-      <div className="my-3 flex-1 space-y-2.5 overflow-y-auto pr-1">
+      {/* WhatsApp-style Auto-Scrolling Thread (No Visible Scrollbar) */}
+      <div
+        ref={threadRef}
+        className="no-scrollbar my-3 flex-1 space-y-2.5 overflow-y-auto"
+      >
         {messages.map((msg) => {
           const recDish = msg.recommendation
             ? DISHES.find((d) => d.id === msg.recommendation?.dishId)
@@ -85,17 +103,17 @@ export function ChatView({
               }`}
             >
               <div
-                className={`max-w-[88%] rounded-[18px] px-3.5 py-2 text-[11.5px] leading-relaxed ${
+                className={`max-w-[88%] rounded-[18px] px-3.5 py-2.5 text-[11.5px] leading-relaxed ${
                   msg.sender === 'user'
-                    ? 'rounded-br-[4px] bg-[#0D0D0D] text-white'
-                    : 'rounded-bl-[4px] border border-white/65 bg-white/68 text-[#1A1A1A]'
+                    ? 'rounded-br-[4px] bg-[#182820] text-white'
+                    : 'rounded-bl-[4px] border border-white/70 bg-white/72 text-[#1A221D]'
                 }`}
               >
                 {msg.text}
 
                 {/* Interactive One-Click Cart Recommendation Card */}
                 {recDish && msg.recommendation && (
-                  <div className="mt-2.5 rounded-[14px] border border-black/8 bg-white/85 p-2.5 shadow-xs">
+                  <div className="mt-2.5 rounded-[14px] border border-black/8 bg-white/90 p-2.5 shadow-xs">
                     <div className="flex items-center gap-2.5">
                       <img
                         src={recDish.image}
@@ -103,13 +121,13 @@ export function ChatView({
                         className="h-11 w-11 object-contain drop-shadow-sm"
                       />
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-[12px] font-bold text-[#111111]">
+                        <p className="font-editorial truncate text-[12.5px] font-bold text-[#182820]">
                           {recDish.name}
                         </p>
-                        <p className="truncate text-[9.5px] font-medium text-[#6B6B6B]">
+                        <p className="truncate text-[9.5px] font-medium text-[#6C6760]">
                           {msg.recommendation.reason}
                         </p>
-                        <p className="text-[11px] font-bold text-[#111111]">
+                        <p className="text-[11px] font-extrabold text-[#182820]">
                           {formatRupiah(
                             recDish.price +
                               recAddons.reduce((s, a) => s + a.price, 0)
@@ -128,7 +146,7 @@ export function ChatView({
                           recAddons
                         )
                       }
-                      className="mt-2 flex w-full cursor-pointer items-center justify-center gap-1 rounded-full bg-[#0D0D0D] py-1.5 text-[10.5px] font-semibold text-white hover:opacity-90"
+                      className="mt-2 flex w-full cursor-pointer items-center justify-center gap-1 rounded-full bg-[#C86D3B] py-1.5 text-[10.5px] font-bold text-white shadow-xs transition-opacity hover:opacity-92"
                     >
                       <Plus className="h-3 w-3" />
                       Tambah ke Keranjang
@@ -145,16 +163,16 @@ export function ChatView({
         })}
       </div>
 
-      {/* Quick Replies + Input */}
-      <div className="space-y-2">
-        <div className="flex flex-wrap gap-1.5">
+      {/* Compact Single-Row Quick Replies + Input */}
+      <div className="shrink-0 space-y-2">
+        <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-0.5">
           {QUICK_REPLIES.map((prompt) => (
             <button
               key={prompt}
               type="button"
               disabled={sending}
               onClick={() => onSendMessage(prompt)}
-              className="cursor-pointer rounded-full border border-white/65 bg-white/55 px-2.5 py-1 text-[10px] font-semibold text-[#222222] transition-colors hover:bg-[#0D0D0D] hover:text-white"
+              className="shrink-0 cursor-pointer rounded-full border border-white/70 bg-white/62 px-2.5 py-1 text-[10px] font-semibold text-[#182820] transition-colors hover:bg-[#182820] hover:text-white"
             >
               {prompt}
             </button>
@@ -163,21 +181,21 @@ export function ChatView({
 
         <form
           onSubmit={handleSubmit}
-          className="flex items-center gap-2 rounded-full border border-white/70 bg-white/65 py-1.5 pr-1.5 pl-4"
+          className="flex items-center gap-2 rounded-full border border-white/75 bg-white/72 py-1.5 pr-1.5 pl-4"
         >
           <input
             type="text"
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
-            placeholder="Minta saran AI Chef Nusantara..."
-            className="min-w-0 flex-1 bg-transparent text-[12px] text-[#111111] placeholder-[#7A7571] focus:outline-none"
+            placeholder="Minta saran AI Chef LokaRasa..."
+            className="min-w-0 flex-1 bg-transparent text-[12px] text-[#182820] placeholder-[#7A7571] focus:outline-none"
           />
           <motion.button
             type="submit"
             disabled={sending}
             whileTap={{ scale: 0.9 }}
             aria-label="Kirim pesan"
-            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-[#0D0D0D] text-white disabled:opacity-50"
+            className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#182820] text-white disabled:opacity-50"
           >
             <Send className="h-3.5 w-3.5" />
           </motion.button>
