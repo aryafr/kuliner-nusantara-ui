@@ -434,7 +434,7 @@ export function App() {
       {/* Main Stage */}
       <main className="relative flex w-full max-w-[920px] items-center justify-center overflow-visible">
         {viewMode === 'showcase' ? (
-          <div className="flex w-full flex-col items-center justify-center gap-16 lg:flex-row lg:items-start lg:gap-[88px]">
+          <div className="flex w-full flex-col items-center justify-center gap-16 lg:flex-row lg:items-stretch lg:gap-[88px]">
             <HomeScreen
               {...sharedHomeProps}
               enableLayoutMorph={false}

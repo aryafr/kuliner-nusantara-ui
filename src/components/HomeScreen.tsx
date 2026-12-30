@@ -135,7 +135,7 @@ export function HomeScreen({
   const liveOrder = orders.find((o) => o.status !== 'Tiba') ?? null;
 
   return (
-    <div className="phone-glass-home relative flex min-h-[710px] w-full max-w-[356px] flex-col justify-between overflow-visible rounded-[38px] px-6 pt-7 pb-5">
+    <div className="phone-glass-home relative flex min-h-[748px] w-full max-w-[356px] flex-col justify-between overflow-visible rounded-[38px] px-6 pt-7 pb-5 lg:w-[356px]">
       {/* Asymmetrical Black Floating Cart Button protruding top-right */}
       <FloatingCartBadge
         count={cartCount}

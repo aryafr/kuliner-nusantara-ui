@@ -91,7 +91,7 @@ export function ProductDetailScreen({
   const totalPrice = (dish.price + addonsUnitPrice) * quantity;
 
   return (
-    <div className="phone-glass-detail relative flex min-h-[710px] w-full max-w-[356px] flex-col justify-between overflow-visible rounded-[38px] px-6 pt-7 pb-6">
+    <div className="phone-glass-detail relative flex min-h-[748px] w-full max-w-[356px] flex-col justify-between overflow-visible rounded-[38px] px-6 pt-7 pb-6 lg:w-[356px]">
       {/* Header: Back Chevron & Interactive Vertical 3-dots Menu */}
       <header className="relative z-40 flex items-center justify-between">
         <motion.button

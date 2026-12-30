@@ -95,7 +95,7 @@ export const DISHES: DishItem[] = [
     caloriesNum: 420,
     description:
       'Sate daging ayam pilihan dibakar di atas arang batok, disajikan dengan olesan bumbu kacang halus, kecap manis, bawang goreng, dan seledri segar.',
-    image: './assets/crab-ramen.png',
+    image: './assets/crab-ramen.png?v=2',
     category: 'nusantara',
     isSpicy: false,
     hasPeanut: true,
@@ -114,7 +114,7 @@ export const DISHES: DishItem[] = [
     caloriesNum: 390,
     description:
       'Dada ayam kampung panggang berbumbu rempah khas Lombok, disajikan hangat di atas hamparan bayam muda, selada segar, dan tomat ceri pilihan.',
-    image: './assets/chicken-slice.png',
+    image: './assets/chicken-slice.png?v=2',
     category: 'nusantara',
     isSpicy: true,
     hasPeanut: false,
@@ -133,7 +133,7 @@ export const DISHES: DishItem[] = [
     caloriesNum: 360,
     description:
       'Kari Telur Nusantara dengan irisan tomat merah, timun lalapan segar, daun kemangi, dan tempe bacem rempah—hidangan sehat spesial chef rendah lemak.',
-    image: './assets/eggs-curry.png',
+    image: './assets/eggs-curry.png?v=2',
     category: 'nusantara',
     featured: true,
     isSpicy: true,
@@ -153,7 +153,7 @@ export const DISHES: DishItem[] = [
     caloriesNum: 470,
     description:
       'Potongan daging sapi empuk dimasak perlahan dengan santan dan rempah Minang autentik, disajikan bersama daun singkong rebus, sambal ijo, dan nasi hangat.',
-    image: './assets/rendang-padang.png',
+    image: './assets/rendang-padang.png?v=2',
     category: 'nusantara',
     isSpicy: true,
     hasPeanut: false,
@@ -172,7 +172,7 @@ export const DISHES: DishItem[] = [
     caloriesNum: 430,
     description:
       'Nasi Goreng Kampung harum bumbu ulek tradisional dengan telur mata sapi, dua tusuk sate ayam bakar, irisan tomat segar, timun, dan daun kemangi.',
-    image: './assets/nasi-goreng.png',
+    image: './assets/nasi-goreng.png?v=2',
     category: 'nusantara',
     isSpicy: true,
     hasPeanut: false,
@@ -191,7 +191,7 @@ export const DISHES: DishItem[] = [
     caloriesNum: 410,
     description:
       'Kuah santan gurih berbumbu kapulaga dan serai berisi potongan daging sapi lembut, kentang goreng, tomat segar, daun bawang, dan emping melinjo renyah.',
-    image: './assets/soto-betawi.png',
+    image: './assets/soto-betawi.png?v=2',
     category: 'nusantara',
     isSpicy: false,
     hasPeanut: false,
@@ -210,7 +210,7 @@ export const DISHES: DishItem[] = [
     caloriesNum: 405,
     description:
       'Sup daging sapi berkuah hitam pekat khas kluwek Jawa Timur yang kaya rasa, dilengkapi tauge pendek segar, telur asin, daun bawang, dan jeruk nipis.',
-    image: './assets/rawon-surabaya.png',
+    image: './assets/rawon-surabaya.png?v=2',
     category: 'nusantara',
     isSpicy: false,
     hasPeanut: false,
@@ -229,7 +229,7 @@ export const DISHES: DishItem[] = [
     caloriesNum: 335,
     description:
       'Salad tradisional Indonesia berisi bayam, tauge, buncis, tahu tempe goreng, telur rebus, dan timun disiram saus kacang lembut serta kerupuk renyah.',
-    image: './assets/gado-gado.png',
+    image: './assets/gado-gado.png?v=2',
     category: 'nusantara',
     isSpicy: false,
     hasPeanut: true,
@@ -248,7 +248,7 @@ export const DISHES: DishItem[] = [
     caloriesNum: 450,
     description:
       'Nasi uduk gurih santan pandan disajikan di atas daun pisang dengan ayam goreng lengkuas, tempe orek karamel, telur dadar iris, timun, dan sambal kacang.',
-    image: './assets/nasi-uduk.png',
+    image: './assets/nasi-uduk.png?v=2',
     category: 'nusantara',
     isSpicy: true,
     hasPeanut: true,
@@ -267,7 +267,7 @@ export const DISHES: DishItem[] = [
     caloriesNum: 380,
     description:
       'Bakso sapi kenyal dalam kaldu tulang sapi bening gurih lengkap dengan pangsit goreng renyah, tahu bakso, mi kuning, pokcoy segar, dan bawang goreng.',
-    image: './assets/bakso-malang.png',
+    image: './assets/bakso-malang.png?v=2',
     category: 'nusantara',
     isSpicy: false,
     hasPeanut: false,
@@ -290,7 +290,7 @@ export const DISHES: DishItem[] = [
     caloriesNum: 380,
     description:
       'Sate lilit rempah khas Bali dililit pada batang serai wangi dan dipanggang arang, lengkap dengan sambal matah segar dan perasan jeruk limau.',
-    image: './assets/sate-lilit.png',
+    image: './assets/sate-lilit.png?v=2',
     category: 'bakaran',
     isSpicy: true,
     hasPeanut: false,
@@ -309,7 +309,7 @@ export const DISHES: DishItem[] = [
     caloriesNum: 410,
     description:
       'Ayam bakar olesan madu hutan dan rempah ketumbar yang karamelis berkilau, ditemani lalapan selada renyah, timun, tomat ceri, dan sambal kecap.',
-    image: './assets/ayam-madu.png',
+    image: './assets/ayam-madu.png?v=2',
     category: 'bakaran',
     isSpicy: false,
     hasPeanut: false,
@@ -328,7 +328,7 @@ export const DISHES: DishItem[] = [
     caloriesNum: 340,
     description:
       'Sate ayam panggang gurih marinasi jeruk nipis dan bawang putih goreng renyah, disajikan bersama sambal cabai rawit merah tanpa bumbu kacang.',
-    image: './assets/sate-taichan.png',
+    image: './assets/sate-taichan.png?v=2',
     category: 'bakaran',
     featured: true,
     isSpicy: true,
@@ -348,7 +348,7 @@ export const DISHES: DishItem[] = [
     caloriesNum: 520,
     description:
       'Iga sapi empuk dimasak rempah lalu dibakar dengan glaze madu kecap manis, disajikan bersama selada segar, irisan cabai merah, dan jeruk nipis.',
-    image: './assets/iga-bakar.png',
+    image: './assets/iga-bakar.png?v=2',
     category: 'bakaran',
     isSpicy: true,
     hasPeanut: false,
@@ -367,7 +367,7 @@ export const DISHES: DishItem[] = [
     caloriesNum: 445,
     description:
       'Sate daging sapi marinasi ketumbar dan kecap manis khas Purwakarta yang empuk beraroma asap, disajikan dengan sambal kecap tomat dan bawang merah.',
-    image: './assets/sate-maranggi.png',
+    image: './assets/sate-maranggi.png?v=2',
     category: 'bakaran',
     isSpicy: true,
     hasPeanut: false,
@@ -386,7 +386,7 @@ export const DISHES: DishItem[] = [
     caloriesNum: 415,
     description:
       'Fillet ikan gurame segar dibakar di atas arang dengan olesan bumbu kecap rempah karamel, disajikan di atas daun pisang dengan daun kemangi dan limau.',
-    image: './assets/gurame-bakar.png',
+    image: './assets/gurame-bakar.png?v=2',
     category: 'bakaran',
     isSpicy: true,
     hasPeanut: false,
@@ -409,7 +409,7 @@ export const DISHES: DishItem[] = [
     caloriesNum: 240,
     description:
       'Bola ketan pandan lembut berisi gula aren cair yang lumer di mulut, dibalut parutan kelapa muda segar di atas daun pisang harum.',
-    image: './assets/klepon-pandan.png',
+    image: './assets/klepon-pandan.png?v=2',
     category: 'jajanan',
     isSpicy: false,
     hasPeanut: false,
@@ -428,7 +428,7 @@ export const DISHES: DishItem[] = [
     caloriesNum: 290,
     description:
       'Pisang kipas goreng renyah keemasan disiram lelehan gula aren asli dan parutan keju cheddar lembut, disajikan hangat di atas daun pisang.',
-    image: './assets/pisang-goreng.png',
+    image: './assets/pisang-goreng.png?v=2',
     category: 'jajanan',
     isSpicy: false,
     hasPeanut: false,
@@ -447,7 +447,7 @@ export const DISHES: DishItem[] = [
     caloriesNum: 275,
     description:
       'Es Cendol Dawet khas Nusantara dengan butiran pandan alami, kuah santan gurih, potongan nangka matang, dan lelehan gula aren organik.',
-    image: './assets/es-cendol.png',
+    image: './assets/es-cendol.png?v=2',
     category: 'jajanan',
     featured: true,
     isSpicy: false,
@@ -467,7 +467,7 @@ export const DISHES: DishItem[] = [
     caloriesNum: 230,
     description:
       'Kulit dadar pandan hijau lembut berpori diisi unti kelapa parut gula merah yang legit dan harum, disajikan bersama taburan kelapa segar.',
-    image: './assets/dadar-gulung.png',
+    image: './assets/dadar-gulung.png?v=2',
     category: 'jajanan',
     isSpicy: false,
     hasPeanut: false,
@@ -486,7 +486,7 @@ export const DISHES: DishItem[] = [
     caloriesNum: 360,
     description:
       'Martabak manis pandan bersarang lembut dengan topping melimpah keju cheddar parut, meses cokelat, kacang panggang, dan susu kental manis.',
-    image: './assets/martabak-pandan.png',
+    image: './assets/martabak-pandan.png?v=2',
     category: 'jajanan',
     isSpicy: false,
     hasPeanut: true,
@@ -505,7 +505,7 @@ export const DISHES: DishItem[] = [
     caloriesNum: 295,
     description:
       'Es serut segar disiram sirup cocopandan dan santan lembut, dipenuhi potongan alpukat mentega, nangka harum, cincau hitam, kolang-kaling, dan kelapa muda.',
-    image: './assets/es-campur.png',
+    image: './assets/es-campur.png?v=2',
     category: 'jajanan',
     isSpicy: false,
     hasPeanut: false,
@@ -524,7 +524,7 @@ export const DISHES: DishItem[] = [
     caloriesNum: 255,
     description:
       'Tiga potong serabi santan khas Solo bertepi renyah dengan bagian tengah lembut creamy—varian pandan, pisang, dan taburan cokelat klasik.',
-    image: './assets/serabi-solo.png',
+    image: './assets/serabi-solo.png?v=2',
     category: 'jajanan',
     isSpicy: false,
     hasPeanut: false,
@@ -543,7 +543,7 @@ export const DISHES: DishItem[] = [
     caloriesNum: 250,
     description:
       'Ketan kukus segitiga legit khas pasar tradisional dibalut kelapa parut kukus dan siraman kinca gula aren kental yang harum daun pandan.',
-    image: './assets/kue-lupis.png',
+    image: './assets/kue-lupis.png?v=2',
     category: 'jajanan',
     isSpicy: false,
     hasPeanut: false,
@@ -562,7 +562,7 @@ export const DISHES: DishItem[] = [
     caloriesNum: 285,
     description:
       'Kue bersarang keemasan bertekstur kenyal lembut dengan aroma khas daun jeruk purut, serai, dan santan asli yang nikmat disantap hangat.',
-    image: './assets/bika-ambon.png',
+    image: './assets/bika-ambon.png?v=2',
     category: 'jajanan',
     isSpicy: false,
     hasPeanut: false,
@@ -585,7 +585,7 @@ export const DISHES: DishItem[] = [
     caloriesNum: 185,
     description:
       'Espresso arabika Nusantara dingin dipadu susu segar creamy dan sirup gula aren murni yang karamelis dan lembut.',
-    image: './assets/es-kopi-aren.png',
+    image: './assets/es-kopi-aren.png?v=2',
     category: 'minuman',
     isSpicy: false,
     hasPeanut: false,
@@ -604,7 +604,7 @@ export const DISHES: DishItem[] = [
     caloriesNum: 95,
     description:
       'Seduhan jahe emprit bakar hangat bersama batang serai, bunga lawang, kayu manis, dan perasan jeruk nipis untuk menghangatkan tubuh.',
-    image: './assets/wedang-jahe.png',
+    image: './assets/wedang-jahe.png?v=2',
     category: 'minuman',
     isSpicy: false,
     hasPeanut: false,
@@ -623,7 +623,7 @@ export const DISHES: DishItem[] = [
     caloriesNum: 160,
     description:
       'Racikan teh hitam pekat ditarik hingga menghasilkan buih lembut creamy bersama susu evaporasi dan es batu kristal yang menyegarkan.',
-    image: './assets/es-teh-tarik.png',
+    image: './assets/es-teh-tarik.png?v=2',
     category: 'minuman',
     featured: true,
     isSpicy: false,
@@ -643,7 +643,7 @@ export const DISHES: DishItem[] = [
     caloriesNum: 120,
     description:
       'Minuman tropis khas Bali berbahan air kelapa muda segar, serutan melon hijau, daging kelapa lembut, biji selasih, dan perasan jeruk nipis.',
-    image: './assets/es-kuwut.png',
+    image: './assets/es-kuwut.png?v=2',
     category: 'minuman',
     isSpicy: false,
     hasPeanut: false,
@@ -662,7 +662,7 @@ export const DISHES: DishItem[] = [
     caloriesNum: 155,
     description:
       'Potongan cincau hijau-hitam herbal yang dingin dan kenyal berpadu susu segar creamy dan pusaran sirup gula aren organik.',
-    image: './assets/es-cincau.png',
+    image: './assets/es-cincau.png?v=2',
     category: 'minuman',
     isSpicy: false,
     hasPeanut: false,
@@ -681,7 +681,7 @@ export const DISHES: DishItem[] = [
     caloriesNum: 130,
     description:
       'Perasan jeruk peras manis alami berpadu kerokan kelapa muda segar dan es batu dingin—sumber vitamin C penyegar dahaga seketika.',
-    image: './assets/es-jeruk-kelapa.png',
+    image: './assets/es-jeruk-kelapa.png?v=2',
     category: 'minuman',
     isSpicy: false,
     hasPeanut: false,
@@ -700,7 +700,7 @@ export const DISHES: DishItem[] = [
     caloriesNum: 85,
     description:
       'Minuman herbal legendaris keraton berwarna merah rubi dari kayu secang, jahe bakar, cengkeh, kayu manis, kapulaga, dan gula batu murni.',
-    image: './assets/wedang-uwuh.png',
+    image: './assets/wedang-uwuh.png?v=2',
     category: 'minuman',
     isSpicy: false,
     hasPeanut: false,
@@ -719,7 +719,7 @@ export const DISHES: DishItem[] = [
     caloriesNum: 170,
     description:
       'Sari daun pandan wangi berpadu oat milk lembut, microfoam halus, dan sedikit drizzle gula aren untuk sensasi modern khas Nusantara.',
-    image: './assets/pandan-latte.png',
+    image: './assets/pandan-latte.png?v=2',
     category: 'minuman',
     isSpicy: false,
     hasPeanut: false,
@@ -738,7 +738,7 @@ export const DISHES: DishItem[] = [
     caloriesNum: 195,
     description:
       'Minuman hangat tradisional Tanah Pasundan dari santan gurih, gula aren, jahe, dan aroma pandan dilengkapi irisan kolang-kaling empuk.',
-    image: './assets/bajigur.png',
+    image: './assets/bajigur.png?v=2',
     category: 'minuman',
     isSpicy: false,
     hasPeanut: false,
