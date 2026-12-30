@@ -106,6 +106,33 @@ export function HomeScreen({
     setPageDirection(1);
   }, [activeCategory]);
 
+  // Silently prefetch next page + first page of other categories during idle time
+  useEffect(() => {
+    const catDishes = DISHES.filter((d) => d.category === activeCategory);
+    const nextStart = (pageIndex + 1) * ITEMS_PER_PAGE;
+    const nextPageImages = catDishes
+      .slice(nextStart, nextStart + ITEMS_PER_PAGE)
+      .map((d) => d.image);
+
+    const siblingFirstPage = CATEGORIES.filter((c) => c.id !== activeCategory)
+      .flatMap((c) =>
+        DISHES.filter((d) => d.category === c.id)
+          .slice(0, ITEMS_PER_PAGE)
+          .map((d) => d.image)
+      );
+
+    const toPrefetch = [...new Set([...nextPageImages, ...siblingFirstPage])];
+    const timer = window.setTimeout(() => {
+      for (const src of toPrefetch) {
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = src;
+      }
+    }, 350);
+
+    return () => window.clearTimeout(timer);
+  }, [activeCategory, pageIndex]);
+
   const categoryDishes = DISHES.filter((d) => d.category === activeCategory);
   const totalPages = Math.max(1, Math.ceil(categoryDishes.length / ITEMS_PER_PAGE));
   const safePage = Math.min(pageIndex, totalPages - 1);

@@ -36,6 +36,7 @@ export function FoodCardVertical({
           src={dish.image}
           alt={dish.name}
           draggable={false}
+          decoding="async"
           transition={{ type: 'spring', stiffness: 260, damping: 22 }}
           className="plate-shadow h-full w-full object-contain transition-transform duration-300 ease-out group-hover:scale-105 group-hover:-rotate-3"
           style={{

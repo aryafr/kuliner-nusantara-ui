@@ -94,6 +94,8 @@ export function HeroBowlDepth({
           src={dish.image}
           alt={dish.name}
           draggable={false}
+          decoding="async"
+          fetchPriority="high"
           initial={{ rotate: -25, scale: 0.92 }}
           animate={{ rotate: 0, scale: dish.heroScale ?? 1.05 }}
           transition={{ type: 'spring', stiffness: 260, damping: 22 }}
@@ -108,9 +110,10 @@ export function HeroBowlDepth({
         className="pointer-events-none absolute -bottom-[8px] left-[2px] z-30 h-[56px] w-[50px] lg:-bottom-[20px] lg:-left-[20px] lg:h-[82px] lg:w-[72px]"
       >
         <motion.img
-          src="./assets/leaf-spinach.png"
+          src="./assets/leaf-spinach.webp"
           alt=""
           draggable={false}
+          decoding="async"
           initial={{ opacity: 0, scale: 0.6, rotate: 140 }}
           animate={{
             opacity: 1,
@@ -135,9 +138,10 @@ export function HeroBowlDepth({
         className="pointer-events-none absolute right-[2px] bottom-[12px] z-30 h-[48px] w-[40px] lg:-right-[24px] lg:bottom-[22px] lg:h-[70px] lg:w-[56px]"
       >
         <motion.img
-          src="./assets/leaf-basil.png"
+          src="./assets/leaf-basil.webp"
           alt=""
           draggable={false}
+          decoding="async"
           initial={{ opacity: 0, scale: 0.6, rotate: 20 }}
           animate={{
             opacity: 1,
@@ -162,9 +166,10 @@ export function HeroBowlDepth({
         className="pointer-events-none absolute -right-[4px] bottom-[68px] z-25 h-[42px] w-[62px]"
       >
         <motion.img
-          src="./assets/leaf-sage.png"
+          src="./assets/leaf-sage.webp"
           alt=""
           draggable={false}
+          decoding="async"
           initial={{ opacity: 0, scale: 0.6 }}
           animate={{
             opacity: 0.96,
@@ -189,9 +194,10 @@ export function HeroBowlDepth({
         className="pointer-events-none absolute -bottom-[14px] left-[28%] z-15 h-[68px] w-[70px]"
       >
         <motion.img
-          src="./assets/leaf-thyme.png"
+          src="./assets/leaf-thyme.webp"
           alt=""
           draggable={false}
+          decoding="async"
           initial={{ opacity: 0, scale: 0.7 }}
           animate={{
             opacity: 0.92,
